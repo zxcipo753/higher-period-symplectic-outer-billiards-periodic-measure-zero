@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the accompanying preprint when using these computations."
 type: software
 title: "Higher periods in outer symplectic billiards"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-29"
 repository-code: "https://github.com/zxcipo753/higher-period-symplectic-outer-billiards-periodic-measure-zero"
 authors:
@@ -25,6 +25,7 @@ preferred-citation:
       given-names: Peiwei
       orcid: "https://orcid.org/0009-0008-3096-1669"
   year: 2026
+  version: "1.1.0"
   date-published: "2026-12-29"
   status: preprint
   url: "https://github.com/zxcipo753/higher-period-symplectic-outer-billiards-periodic-measure-zero"

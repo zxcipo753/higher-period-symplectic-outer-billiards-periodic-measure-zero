@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For each d = 2n ≥ 4 we construct a fixed even real analytic function g on the unit sphere such that every smooth strictly convex table with reciprocal radial function f admits a set E of packing dimension zero for which, for every admissible t outside E and every constant symplectic form, the union of the outer symplectic billiard points of all least periods q ≥ 4 for f + tg has Hausdorff dimension at most d − 1. This union has zero phase volume, including singular itineraries. For fixed q ≥ 4, outside a closed set of locally zero upper box dimension, some finite jet detects every regular primitive return, locally uniformly in the gauge and simultaneously for all forms. We prove a polynomial identity comparing the boundary jets at two independently chosen contacts of flat returns. At period four the dimension bound holds for every table. For the standard form we construct one positively curved table in each dimension with a least-period set of Hausdorff dimension d − 1 and a primitive orbit of affine span min(d, q − 1) at every q ≥ 4. Nullity for every smooth strictly convex table remains open for q ≥ 5.",
+  "description": "For outer symplectic billiards in dimension d = 2n ≥ 4, we construct a fixed even real analytic perturbation of the reciprocal radial function. Through every smooth strictly convex table, outside a set of parameters of packing dimension zero, the points of all least periods q ≥ 4 together have Hausdorff dimension at most d − 1 for each constant symplectic form. A polynomial identity compares two independently chosen contact jets of flat returns. For every strictly convex C² table the four-periodic set has finite (d − 1)-dimensional Hausdorff measure, including singular itineraries, and the volume of four-step returns within ε is O(ε). For globally analytic tables the full exterior fixed set of each iterate q ≥ 4 admits finitely many Lipschitz parametrizations of dimension at most d − 1, with a power bound on near-return volume. A separate continuation argument allows two unrestricted contacts when all others match analytic points of a single smooth strictly convex body analytic off a closed set of zero (d − 2)-dimensional Hausdorff measure. For the standard ball changed in two sufficiently small neighborhoods, the near-return bound is linear at a prescribed odd prime period q ≥ 5. On any fixed smooth strictly convex table, almost every form gives zero volume simultaneously at all odd least periods 5 ≤ q < d. At finite type the corresponding dimension bound is q − 1 outside a set of forms of Hausdorff codimension at least one. Nullity for an arbitrary smooth strictly convex table with a prescribed form remains open for least periods q ≥ 5.",
   "keywords": [
     "outer symplectic billiards",
     "dual billiards",

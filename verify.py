@@ -7,7 +7,7 @@ The checks do not decide existence of an arbitrary smooth flat return.
 """
 from fractions import Fraction as F
 from math import comb
-from itertools import product
+from itertools import combinations, product
 
 DIMS = (4, 6, 8)
 PERIODS = (4, 5, 6)
@@ -114,7 +114,7 @@ def marking(d, curvature_rank, seed):
     check(mul(mul(trans(R), W), R) == W, "symplectic step")
     Q = scale(F(1, 2), add(mul(W, R), trans(mul(W, R))))
     check(mul(mul(trans(A), Q), A) == scale(2*t, H), "step quadratic form")
-    check(mv(R, I[1]) == [-x for x in I[1]], "negative ray multiplier")
+    check(mv(R, I[1]) == [-x for x in I[1]], "multiplier on the offset line")
     check(len(kernel(add(R, I, -1))) == d-1-curvature_rank, "deficient rank")
     check(len(kernel(add(R, I))) == 1, "contact submersion")
     E = scale(F(1, 2), add(R, I, -1))
@@ -134,12 +134,12 @@ def marking(d, curvature_rank, seed):
 
 
 def symbol_test(d, kinds):
-    """Build the full first-order symbol in a class with common ray e_1."""
+    """Test a sufficient subsystem of the first-order symbol at one test covector."""
     k = len(kinds)
     I, W = eye(d), symp(d)
     rs = [marking(d, rank, j+1) for j, rank in enumerate(kinds)]
     ks = [kernel(add(R, I, -1)) for R in rs]
-    # The moment curve in the ray orthogonal avoids finitely many hyperplanes.
+    # The moment curve in the symplectic orthogonal of the line avoids finitely many hyperplanes.
     for t in range(1, 2+d*k):
         v = [0] + [t**j for j in range(d-1)]
         xi = mv(trans(W), v)
@@ -160,7 +160,7 @@ def symbol_test(d, kinds):
                 if any(row):
                     rows.append(block(i, row))
         if K:
-            # Differentiate the image constraint in a kernel direction.
+            # Use one kernel direction and one pairing from the image constraint.
             u = K[0]
             rows.append(block(i, [dot(xi, u)*z for z in mv(W, u)]))
             check(all(dot(mv(W, u), col) == 0
@@ -321,6 +321,32 @@ def periodic_example(d, q):
         beta = quotient(plus(w, one, -1), times(imag, plus(w, one)))
         check(beta == conj(beta) and beta != zero, "real nonzero shape coefficient")
         weights.append(beta)
+    if q == 5 and d == 4:
+        # Both winding numbers and every placement of the two cuts.
+        # In the complex line, differentiate the two block endpoints
+        # (1 +/- i*s) exp(+/- 2*i*h*atan(s)) with respect to s.
+        for winding, offset in enumerate(weights, 1):
+            den = plus(one, times(offset, offset))
+            angular = quotient(plus(one, one), den)
+            target = quotient(tuple(q*x for x in offset), den)
+
+            def endpoint(sign, h):
+                rot = power(sign * 4 * winding * h)
+                base = plus(one, times(imag, offset), sign)
+                value = times(rot, base)
+                deriv = times(imag, plus(rot, times(angular, value), h))
+                return value, tuple(sign*x for x in deriv)
+
+            for k in range(q-1):
+                y, dy = endpoint(1, k)
+                z_end, dz = endpoint(-1, q-2-k)
+                mid = half(plus(y, z_end))
+                dmid = half(plus(dy, dz))
+                check(norm2(mid) == one, "second cut on sphere")
+                prod = times(conj(mid), dmid)
+                check(half(plus(prod, conj(prod))) == target != zero,
+                      "radial derivative at the second cut")
+        print("PASS  second-cut derivative for both windings at q=5, all four splits")
     # The ellipsoid is sum beta_j |x_j|^2 <= level(first midpoint).
     traj = [tuple(power(4*k*r) for k in modes) for r in range(q+1)]
     check(traj[0] == traj[q] and len(set(traj[:q])) == q, "least period")
@@ -416,7 +442,7 @@ def periodic_example(d, q):
                 gap = dot(nm[i], [a-b for a, b in zip(pm[i], pm[j])])
                 check(F(8, q**3)+gap > 0, "strict cross support")
     if q >= 5:
-        # Section 9, a different table with resonant first derivative.
+        # A different table with resonant first derivative.
         cs = half(plus(power(4), power(-4)))
         sn = times(power(-q), half(plus(power(4), power(-4), -1)))
         kappa = quotient(plus(one, cs), plus(cs, cs))
@@ -444,13 +470,369 @@ def periodic_example(d, q):
     return len(modes_pm), rank+2
 
 
+# Vector and exterior-product calculations for individual tables.
+def vec(d, i=None):
+    return tuple(int(i == j) for j in range(d))
+
+
+def vadd(a, b):
+    return tuple(x + y for x, y in zip(a, b))
+
+
+def vmul(t, a):
+    return tuple(t * x for x in a)
+
+
+def sub(a, b):
+    return vadd(a, vmul(-1, b))
+
+
+def total(vs, d):
+    v = vec(d)
+    for x in vs:
+        v = vadd(v, x)
+    return v
+
+
+def dot(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+
+def J(a):
+    return tuple(w for x, y in zip(a[::2], a[1::2]) for w in (-y, x))
+
+
+def omega(a, b):
+    return dot(J(a), b)
+
+
+def rank(rows):
+    a = [list(map(F, row)) for row in rows]
+    r = 0
+    for j in range(len(a[0])):
+        i = next((i for i in range(r, len(a)) if a[i][j]), None)
+        if i is None:
+            continue
+        a[i], a[r] = a[r], a[i]
+        p = a[r][j]
+        a[r] = [x / p for x in a[r]]
+        for i in range(r + 1, len(a)):
+            if a[i][j]:
+                a[i] = list(sub(a[i], vmul(a[i][j], a[r])))
+        r += 1
+    return r
+
+
+def check_incidence():
+    # Axial points on the sphere, on the fourth-power ball, and mixed model jets.
+    # The last is a linear test, no global realization of mixed jets is assumed.
+    out = []
+    for d in (4, 6, 8):
+        points = [vec(d, 0)]
+        for _ in range(3):
+            points.append(J(points[-1]))
+        nullities = []
+        for mode in ('sphere', 'fourth', 'mixed'):
+            columns = []
+            for i, nu in enumerate(points):
+                check(vadd(nu, J(nu)) == sub(points[(i + 1) % 4],
+                                              J(points[(i + 1) % 4])), 'axial orbit')
+                tangent = [vec(d, j) for j in range(d) if not nu[j]]
+                for j in range(d):
+                    p = tangent[j] if j < d - 1 else vec(d)
+                    if mode == 'sphere':
+                        curvature = 1
+                    elif mode == 'fourth':
+                        curvature = 0
+                    else:
+                        curvature = (i + j) % 3
+                    b = nu if j == d - 1 else vmul(curvature, p)
+                    incoming, outgoing = sub(p, J(b)), vadd(p, J(b))
+                    check(omega(incoming, outgoing) == 2 * dot(p, b), 'mark sign')
+                    col = [vec(d) for _ in range(4)]
+                    col[i] = outgoing
+                    col[i - 1] = vmul(-1, incoming)
+                    columns.append(sum(col, ()))
+            n = 4 * d - rank(columns)
+            check(n <= d - 1, 'incidence nullity')
+            if mode == 'sphere':
+                check(n == d - 1, 'ball sharpness')
+            check(n == {"sphere": d-1, "fourth": d-2, "mixed": 0}[mode],
+                  "model nullity")
+            nullities.append(n)
+        out.append((d, tuple(nullities)))
+    print('Four-step nullities (sphere, singular quartic, mixed jets):', out)
+
+
+# Each vector below gives coefficients of a linear combination of independent
+# letters. The wedge tuple is the full coefficient vector of a skew expression.
+def wedge(a, b):
+    return tuple(a[i] * b[j] - a[j] * b[i]
+                 for i, j in combinations(range(len(a)), 2))
+
+
+def area2(vertices):
+    v = vertices
+    d = len(v[0])
+    return total((wedge(x, y) for x, y in zip(v, v[1:] + v[:1])), d * (d - 1) // 2)
+
+
+def check_four():
+    letters = [vec(4, i) for i in range(4)]
+    x, y, z, w = letters
+    check(area2(letters) == wedge(sub(x, z), sub(y, w)), 'area diagonal')
+    c, u, v, w, cp, up, vp = [vec(7, i) for i in range(7)]
+
+    def points(c, u, v):
+        return [vadd(c, u), vadd(c, v), sub(c, u), sub(c, v)]
+
+    p, pp = points(c, u, v), points(cp, up, vp)
+    e = [vadd(v, w), vmul(-1, vadd(u, w)), sub(w, v), sub(u, w)]
+    for i in range(4):
+        check(vadd(p[i - 1], e[i - 1]) == sub(p[i], e[i]), 'four midpoints')
+    check(area2([vadd(x, y) for x, y in zip(p, e)]) == vmul(8, wedge(u, v)), 'parallelogram area')
+    gaps = total((wedge(sub(a, b), h) for a, b, h in zip(p, pp, e)), 21)
+    rhs = sub(vmul(4, wedge(u, v)), vmul(2, vadd(wedge(u, vp), wedge(up, v))))
+    check(gaps == rhs, 'support identity')
+    a0, a1, a2 = [vec(4, i) for i in range(3)]
+    pts = points(vec(4), a0, a1)
+    half = (vadd(a1, a2), vmul(-1, vadd(a0, a2)), sub(a2, a1), sub(a0, a2))
+    check(rank(pts) == 2 and rank(half) == 3, 'planar contacts, skew polygon')
+    for i in range(4):
+        normal = vmul(-1, J(half[i]))
+        check(all(dot(normal, sub(pts[j], pts[i])) < 0 for j in range(4) if j != i),
+              'separated example')
+    print('Four-step diagonal, contact and polarized support coefficients: OK')
+
+
+def check_chains():
+    # Compare coefficient by coefficient in the free half-edges and, separately,
+    # in the free midpoints with a free starting vertex and a chord closing it.
+    for m in range(2, 21):
+        e = [vec(m, j) for j in range(m)]
+        x = [vec(m)]
+        for a in e:
+            x.append(vadd(x[-1], vmul(2, a)))
+        dp = sub(sub(x[-1], e[-1]), e[0])
+        check(sub(area2(x), area2(x[1:-1])) == vmul(2, wedge(sub(e[0], e[-1]), dp)),
+              'chain peeling')
+        check(area2(x[::-1]) == vmul(-1, area2(x)), 'reversal')
+    for q in range(4, 23, 2):
+        m = [vec(q, j) for j in range(1, q)]
+        x = [vec(q, 0)]
+        for p in m:
+            x.append(sub(vmul(2, p), x[-1]))
+        rhs = total((vmul(-4 * (-1)**(i + j), wedge(m[i], m[j]))
+                     for i, j in combinations(range(len(m)), 2)), q * (q - 1) // 2)
+        check(area2(x) == rhs, 'even midpoint formula')
+    print('Open-chain peeling through length 20 and even midpoints through 22: OK')
+
+
+def check_limits():
+    # Coordinates are coefficients of independent letters R*Jv, a, b.
+    # Rebuild the vertices, without using the midpoint action formula.
+    E, a, b = [vec(3, i) for i in range(3)]
+
+    def block(start, length, sign):
+        x = [start]
+        for j in range(length):
+            p = a if (-1)**j == sign else b
+            x.append(sub(vmul(2, p), x[-1]))
+        return x
+
+    tests = 0
+    for q in range(4, 49):
+        for k in range(q - 1):
+            l = q - 2 - k
+            for sigma, tau in product((1, -1), repeat=2):
+                x = block(vmul(-1, E), l, tau)[::-1] + block(E, k, sigma)
+                ea, eb, ab = area2(x)
+                if q % 2 == 0:
+                    check((ea, eb, ab) == (0, 0, 2 * (sigma * k - tau * l)),
+                          'even signs')
+                    for u, v in product((1, -1), repeat=2):
+                        if (u < 0 and k) or (v < 0 and l):
+                            check(k == l or k - l != u * k - v * l, 'finite endpoint')
+                elif sigma == tau == 1:
+                    # omega(Jv, c) = -v.c. The tested coefficients are twice H.
+                    m = (k + l - 1) // 2
+                    check((ea, eb) == (4 * (m + 1), -4 * m), 'positive infinity')
+                    xr = block(E, l, 1)[::-1] + block(vmul(-1, E), k, 1)
+                    check(area2(xr)[:2] == (-ea, -eb), 'negative end after sign switch')
+                tests += 1
+    check(tests == 4500, 'block enumeration')
+    print('Block lengths, order and signs, q=4..48:', tests, 'coefficient cases OK')
+
+
+def check_grazing():
+    # On a ball a signed offset t gives the complex rotation (1+it)/(1-it).
+    # Compare the exact powers for both signs, including the marking operation.
+    def times(z, w):
+        x, y = z
+        a, b = w
+        return (x*a-y*b, y*a+x*b)
+    for t in (F(1, 7), F(3, 5), F(2), F(-8, 3)):
+        r = ((1 - t*t)/(1 + t*t), 2*t/(1 + t*t))
+        inv = (r[0], -r[1])
+        check(times(r, (1, -t)) == (1, t), 'signed marking')
+        f, g = (1, 0), (1, 0)
+        for _ in range(16):
+            f, g = times(f, r), times(g, inv)
+            check(times(f, g) == (1, 0), 'inverse block on ball')
+    print('Signed offsets and inverse rotations on the ball through 16 steps: OK')
+
+
+def check_form_slices():
+    # N_1,...,N_r are the coordinate covectors. The last is minus their sum.
+    # The first equality L_j=V_j occurs at j=r+1 for odd r+1.
+    count = 0
+    for d in (4, 6, 8, 10, 12):
+        for r in range(2, d):
+            basis = [vec(d, j) for j in range(r)]
+            n = basis + [vmul(-1, total(basis, d))]
+            sums = [vadd(u, v) for u, v in zip(n, n[1:])]
+            check(rank(sums[:-1]) == r - 1, 'prefix rank')
+            check(rank(sums) == r - r % 2, 'odd saturation')
+            z = total((vmul((-1)**i, w) for i, w in enumerate(basis)), d)
+            w = vec(d, r)
+
+            def skew(x):
+                return sub(vmul(dot(z, x), w), vmul(dot(w, x), z))
+
+            check(all(skew(x) == vec(d) for x in sums[:-1]), 'frozen sums')
+            check((skew(sums[-1]) != vec(d)) == (r % 2 == 0), 'rank jump')
+            check(all(dot(a, skew(b)) == 0 for a in basis for b in basis), 'restriction')
+            # A separate skew plane kills the entire prefix before the last pair.
+            def end_skew(x):
+                u = basis[-1]
+                return sub(vmul(dot(u, x), w), vmul(dot(w, x), u))
+            check(all(end_skew(x) == vec(d) for x in basis[:-1]), 'frozen prefix')
+            check(end_skew(n[-2]) == w and end_skew(n[-1]) == vmul(-1, w), 'last pair')
+            # On the orthogonal complement of the prefix sums, all
+            # skew variations act on N_1 through d-r independent vectors.
+            residual = [z] + [vec(d, j) for j in range(r, d)]
+            velocities = [sub(vmul(dot(x, n[0]), y), vmul(dot(y, n[0]), x))
+                          for x, y in combinations(residual, 2)]
+            check(rank(velocities) == d-r, 'first relative codimension')
+            residual2 = [vec(d, j) for j in range(r-1, d)]
+            velocities2 = [sub(vmul(dot(x, n[-2]), y), vmul(dot(y, n[-2]), x))
+                           for x, y in combinations(residual2, 2)]
+            check(rank(velocities2) == d-r, 'last relative codimension')
+            count += 1
+
+    # The support pairing for the first rank test with non-axis-aligned normals.
+    for d in (4, 6, 8, 10):
+        a, b, c = (tuple((i + s)**2 + s for i in range(d)) for s in (1, 3, 7))
+        n0, n1, n2 = vadd(a, b), sub(a, vmul(3, b)), vadd(vmul(2, a), b)
+        z = sub(vmul(dot(a, c), b), vmul(dot(b, c), a))
+        # Subtract the orthogonal projection onto the span of a,b.
+        aa, ab, bb = dot(a, a), dot(a, b), dot(b, b)
+        det = aa * bb - ab * ab
+        w = sub(vmul(det, c), vadd(vmul(bb*dot(a, c)-ab*dot(b, c), a),
+                                  vmul(aa*dot(b, c)-ab*dot(a, c), b)))
+        check(dot(a, w) == dot(b, w) == 0 and dot(w, w) > 0, 'projection')
+        def B(x):
+            return sub(vmul(dot(z, x), w), vmul(dot(w, x), z))
+        dp = vadd(J(sub(n2, n1)), B(vadd(n0, n2)))
+        check(dot(sub(n2, n1), dp) == 0, 'two-parameter support pairing')
+    check(count == 30, 'form enumeration')
+    print('Form slices:', count, 'rank and codimension patterns and 4 oblique support tests OK')
+
+
+class Root5:
+    """Exact arithmetic in Q[s]/(s^2-5)."""
+    def __init__(self, a=0, b=0):
+        self.a, self.b = F(a), F(b)
+
+    @staticmethod
+    def coerce(v):
+        return v if isinstance(v, Root5) else Root5(v)
+
+    def __add__(self, v):
+        v = self.coerce(v)
+        return Root5(self.a + v.a, self.b + v.b)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return Root5(-self.a, -self.b)
+
+    def __sub__(self, v):
+        return self + (-v)
+
+    def __rsub__(self, v):
+        return v + (-self)
+
+    def __mul__(self, v):
+        v = self.coerce(v)
+        return Root5(self.a*v.a + 5*self.b*v.b, self.b*v.a + self.a*v.b)
+
+    __rmul__ = __mul__
+
+    def __eq__(self, v):
+        v = self.coerce(v)
+        return (self.a, self.b) == (v.a, v.b)
+
+
+def check_five():
+    # Planar coordinates (x, y/t). The other co-rotating blocks are identities.
+    def mm(a, b):
+        return tuple(tuple(dot(r, c) for c in zip(*b)) for r in a)
+
+    I = ((1, 0), (0, 1))
+    c = Root5(F(-1, 4), F(1, 4))
+    R = ((c, c - 1), (1 + c, c))
+    ri = ((c, 1 - c), (-1 - c, c))
+    check(mm(ri, R) == I, 'scaled rotation')
+    m = Root5(0, F(4, 5))
+    check(m*(1-c) == 4*c, 'Hessian coefficient')
+    M = ((-1, 0), (m, -1))
+    L = mm(ri, M)
+    check(L[0][0] + L[1][1] == 2*c, 'trace')
+    check(tuple(dot(r, (1, -1)) for r in R) == (1, 1), 'orbit')
+    for A in (R, L):
+        power = I
+        for j in range(1, 6):
+            power = mm(power, A)
+            check((power == I) == (j == 5), 'exact order five')
+    # Restrict to the first plane and expand from x=1+h, y/t=-1 through h^3.
+    def series_product(a, b):
+        return tuple(sum(a[j] * b[i-j] for j in range(i+1)) for i in range(4))
+
+    def positive_root(a):
+        check(a[0] == 1, 'root center')
+        root = [1]
+        for i in range(1, 4):
+            cross = sum(root[j] * root[i-j] for j in range(1, i))
+            root.append(F(1, 2) * (a[i] - cross))
+        check(series_product(root, root) == a, 'formal square root')
+        return tuple(root)
+
+    one = vec(4, 0)
+    x0, y0 = vadd(one, vec(4, 1)), vmul(-1, one)
+    x, y = x0, y0
+    g = Root5(0, F(1, 2))  # kappa*t^2 = 2/m
+    check(g * m == 2, 'graph normalization')
+    for _ in range(5):
+        v = vadd(y, positive_root(vadd(series_product(y, y), vmul(m, sub(x, one)))))
+        xp = sub(sub(vmul(2, one), vmul(g, series_product(v, v))), x)
+        yp = sub(vmul(2, v), y)
+        x, y = (vadd(vmul(a, xp), vmul(b, yp)) for a, b in ri)
+    dx, dy = sub(x, x0), sub(y, y0)
+    check(dx[:3] == dy[:3] == (0, 0, 0), 'resonant cancellations')
+    check(dx[3] == Root5(F(157, 2), F(-361, 10)), 'first cubic coefficient')
+    check(dy[3] == Root5(F(-1679, 20), F(691, 20)), 'second cubic coefficient')
+    print('Period-five differential over Q(sqrt(5)): OK. Cubic (a+b sqrt(5)):',
+          [(str(t.a), str(t.b)) for t in (dx[3], dy[3])])
+
+
 def main():
     for d in DIMS:
         four_area(d)
         finite_type_example(d)
         for ranks in ([d-1], [d-1]*4, [1, 1, 1, 1], [d-1, 1, d-2, d-1, 2]):
             symbol_test(d, ranks)
-    print("PASS  rational marking, first variations, deficient and strong symbols, four-step area")
+    print("PASS  rational marking, first variations, symbol subsystems at selected covectors, four-step area")
     print("PASS  singular marking and isotropic normal examples on finite-type bodies")
     count_checks()
     print("PASS  finite dimension inequalities, cap separations and monomial span")
@@ -459,7 +841,15 @@ def main():
         print("PASS  exact primitive q=%d in R^%d, ellipsoid span %d, lifted polygon span %d"
               % (q, d, span, lifted))
     print("PASS  resonant linear examples and angular sums for q=5,6")
-    print("PASS  all finite checks. The general proofs are in the paper.")
+    check_four()
+    check_incidence()
+    check_chains()
+    check_limits()
+    check_grazing()
+    check_form_slices()
+    check_five()
+    print("PASS  finite exact checks only. No test of general flatness, analytic")
+    print("      continuation, dimension bounds or near-return volume estimates.")
 
 
 if __name__ == "__main__":
