@@ -1,0 +1,1344 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.18in,textheight=8.75in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Higher periods in outer symplectic billiards},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfsubject={Exceptional parameters and the dimension of periodic sets}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\id}{id}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.35em}
+\clubpenalty=7500
+\widowpenalty=7500
+\raggedbottom
+\title{Higher periods in outer symplectic billiards}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}\qquad Peiwei Wu}
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For each \(d=2n\ge4\) we construct a fixed even real analytic function \(g\) on the unit sphere such that every smooth strictly convex table with reciprocal radial function \(f\) admits a set \(E_f\subset\R\) of packing dimension zero for which
+\[
+   \dim_H\bigcup_{q\ge4}\PP_q(f+tg,\omega)\le d-1
+\]
+for every admissible \(t\notin E_f\) and every constant symplectic form \(\omega\), where \(\PP_q\) is the set of points of least period \(q\) for the outer symplectic billiard.
+This union has zero phase volume, including singular itineraries.
+For fixed \(q\ge4\), outside a closed set of locally zero upper box dimension, some finite jet detects every regular primitive return, locally uniformly in the gauge and simultaneously for all forms.
+We prove a polynomial identity comparing the boundary jets at two independently chosen contacts of flat returns.
+At period four the dimension bound holds for every table.
+For the standard form we construct one positively curved table in each dimension with \(\dim_H\PP_q=d-1\) and a primitive orbit of affine span \(\min(d,q-1)\) at every \(q\ge4\).
+Nullity for every smooth strictly convex table remains open for \(q\ge5\).
+\end{abstract}
+
+\section{The problem and the results}\label{sec:intro}
+
+For the unit ball in \(\mathbb C^n\) with its standard symplectic form, every point of the sphere of radius \(\sec(\pi/q)\) has least period \(q\) under the outer billiard map.
+Thus a periodic family can have codimension one in the exterior phase space.
+Can it have positive volume? We study this question for smooth strictly convex bodies in dimension \(d=2n\ge4\), allowing the second fundamental form to be degenerate.
+
+\subsection{The map and the parameters}
+A table \(K\subset\R^d\) is a compact convex body with nonempty interior and \(C^\infty\) boundary containing no line segment. The phase point is a single \(X\in\R^d\setminus K\). Given a constant symplectic form \(\omega\), choose linear coordinates in which
+\(\omega(v,w)=\langle Jv,w\rangle\), with \(J(x,y)=(-y,x)\) in each coordinate plane. Write \(\nu\) for the outward unit normal. The positive step reflects \(X\) in the midpoint \(P\) of a characteristic segment,
+\[
+        X=P-sJ\nu(P),\qquad T X=P+sJ\nu(P),\qquad
+        P\in\partial K,\quad s>0.
+\]
+Intrinsically, contraction of the positive half-edge with \(\omega\) is a negative outward conormal.
+Hence the rule is independent of the normalizing coordinates.
+Reversing the form reverses the step.
+A step is \emph{regular} if the incoming parametrization by \((P,s)\) is nonsingular.
+This is equivalent to \(\II_P(J\nu,J\nu)>0\), as proved in Section~\ref{sec:map}. An itinerary is regular if each step is regular.
+
+Choose an interior origin and use the original Euclidean coordinates to write
+\[
+ m=d-1,\qquad \partial K_f=\{u/f(u):u\in S^m\}.
+\]
+The reciprocal radial function, or gauge, is positive and smooth since the rays meet the boundary transversely.
+We call a function \emph{admissible} if it is the gauge of a table.
+We vary the gauge in these fixed coordinates even when we change \(\omega\).
+For \(T=T_{f,\omega}\) put
+\[
+  \PP_q(f,\omega)=\{X:T^qX=X,\ T^jX\ne X\ (1\le j<q)\},
+  \qquad \PP_{\ge4}=\bigcup_{q\ge4}\PP_q .
+\]
+All periods in our results are least periods. A regular return is \emph{flat} if the full Taylor series of \(T^q-\id\) vanishes at the returning point. Volume means Lebesgue measure, equivalent up to a constant to symplectic volume.
+
+\begin{mainthm}[A fixed direction through every table]\label{thm:line}
+For each \(d=2n\ge4\) there exists an even real analytic \(g\) on \(S^{d-1}\), given in \eqref{eq:direction} below, which is itself the gauge of a positively curved table.
+For every admissible \(f\) put \(f_t=f+tg\).
+Every \(t\ge0\) is admissible.
+The following assertions hold over all admissible real parameters.
+\begin{enumerate}
+\item For each integer \(q\ge4\) there is a closed set \(E_q(f)\subset\R\) whose intersection with each bounded interval has upper box dimension zero.
+For each \(t\notin E_q(f)\) there are a \(C^\infty\) neighborhood \(\mathcal U\) of \(f_t\) and an integer \(b\ge1\) such that
+\[
+  J_X^b(T_{h,\omega}^q-\id)\ne0
+\]
+for every admissible \(h\in\mathcal U\), every constant symplectic form \(\omega\), and every regular \(X\in\PP_q(h,\omega)\).
+\item The set \(E(f)=\bigcup_{q\ge4}E_q(f)\) has packing dimension zero. If \(t\notin E(f)\), then for every constant symplectic form \(\omega\),
+\[
+              \dim_H\PP_{\ge4}(f_t,\omega)\le d-1.
+\]
+The regular part is covered by countably many smooth hypersurfaces. The dimension bound includes singular itineraries.
+\item At most countably many \(t\) admit a form \(\omega\) for which \(\PP_{\ge4}(f_t,\omega)\) has positive volume.
+\end{enumerate}
+\end{mainthm}
+
+The exceptional parameters are independent of the form.
+The union in part~2 is taken over periods for each form separately.
+Here \(J_X^b\) lists all derivatives through order \(b\) at \(X\).
+The order can depend on the period and the neighborhood.
+Part~3 concerns volume only.
+A flat point alone would suffice for membership in \(E(f)\).
+Section~\ref{sec:exception} proves these statements for finite-dimensional spaces of perturbations as well.
+
+\begin{mainthm}[Four steps]\label{thm:four}
+For every table and every constant symplectic form, \(DT^4(X)\ne I\) at every regular primitive four-periodic point. The full set \(\PP_4\) has Hausdorff dimension at most \(d-1\).
+\end{mainthm}
+
+\begin{mainthm}[Sharpness on a single table]\label{thm:sharp}
+In every dimension \(d=2n\ge4\) the gauge in \eqref{eq:caps} defines a smooth positively curved table on which, for the standard form and every \(q\ge4\),
+\begin{enumerate}
+\item some primitive \(q\)-orbit has vertices of real affine span \(\min(d,q-1)\),
+\item \(\PP_q\) contains a relatively open piece of a sphere and has Hausdorff dimension exactly \(d-1\), hence zero volume.
+\end{enumerate}
+For any constant symplectic form on this same table there are no flat primitive returns of periods \(q\ge4\), and \(\dim_H\PP_{\ge4}\le d-1\).
+\end{mainthm}
+The span is maximal for \(q\) points in \(\R^d\). The orbit realizing it and the spherical family play different roles in the construction.
+
+\subsection{Relation to earlier work}
+The characteristic reflection occurs in the theory of multidimensional dual billiards \cite{Tab,Tab3} and in the outer symplectic billiard correspondence of Albers, Chavez Caliz and Tabachnikov \cite{ACT}. The symplectic billiard on ordered pairs of boundary points \cite{AT} has a different phase space.
+Sharipova \cite{SharPlane} discusses both planar outer billiards and the boundary-pair problem.
+The planar finite-order results of Peng and Wu \cite{PW} concern \(d=2\).
+Our argument uses a symplectic quotient of dimension \(d-2>0\).
+
+For period three, He \cite[Theorem~1]{He} and Sharipova \cite[Theorem~1.2]{Shar} establish uniqueness of an oriented triangle through a prescribed contact and deduce zero volume.
+Liu and Zhou \cite[Theorem~1.2]{LZ} obtain the sharp Hausdorff dimension bound \(d-1\) by estimating the nullity of a constrained Hessian.
+All our periodic-set theorems begin with least period four.
+The final question in \cite{LZ} concerns \(\Fix(T^k)\) for \(k\ge4\).
+Such a set includes every least period dividing \(k\), for instance period three when \(k=6\).
+Theorem~\ref{thm:line} treats only the terms with least period at least four and allows exceptional tables.
+
+There are two difficulties already at the next periods.
+First, the uniqueness used for triangles can fail at period four, as illustrated by the construction in \cite[Theorem~1]{Shared}. Berezovik and Bialy \cite{BB} exhibit a hypersurface of four-periodic trajectories for symplectically self-polar bodies.
+We use the signature of the area form on diagonal pairs to bound all regular four-periodic families, including at degenerate curvature.
+Second, the positive index of the area form increases at period five.
+In Section~\ref{sec:high} we realize returns with displacement vanishing through order \(q-2\) at any prescribed \(q\ge5\).
+All arguments below are independent of the cited preprint results.
+
+\subsection{How the exceptional sets arise}
+A displacement zero of finite order lies on a smooth hypersurface obtained by differentiating one component.
+After estimating the singular itineraries, it therefore suffices to study flat regular returns.
+At a single contact, changing the length of the half-edge leaves the midpoint fixed.
+Transport this direction to the initial phase space at each step.
+If the resulting lines are distinct, directional differentiation separates the leading variations of the steps.
+Coincident lines pose the main difficulty.
+The transverse symplectic form fixes a relative sign when the half-edge maps have full rank.
+At smaller rank, differentiating the equations for the vanished minors supplies the missing constraint.
+
+The resulting count leaves only \(O(N^{d-2})\) independent coefficients in a contact jet of order \(N\), compared with order \(N^{d-1}\) for an arbitrary gauge.
+We need more than a polynomial relation at a single point.
+By applying the count to a cone of differences we obtain one polynomial that compares two contacts, with independent Taylor variables, even on different tables.
+This permits a Taylor estimate between nearby directions without controlling the distance between the corresponding orbits or symplectic forms.
+
+The estimate need not exclude the original parameter \(t=0\).
+For a separate test on an individual table, Section~\ref{sec:continue} proves that a flat orbit requires at least two contact occurrences whose Taylor series have no continuation to complete analytic convex boundaries.
+Section~\ref{sec:sharp} uses this test along with the polynomial relation to construct the table of Theorem~\ref{thm:sharp}.
+
+\section{Regular and singular steps}\label{sec:map}
+
+\subsection{Characteristic coordinates}
+Work for the moment in standard symplectic coordinates. The marking space is \(\partial K\times(0,\infty)\). Its two projections to the exterior are
+\[
+        X_-=P-e,\qquad X_+=P+e,\qquad e=J\mathbf{n},\quad \mathbf{n}=t\nu(P),\quad t>0.
+\]
+Write \(T X_-=X_+\). The opposite sign gives the inverse. These points are exterior by strict support. Given an exterior \(X\), a fixed point of
+\(P\mapsto\Pi_K(P+\epsilon J(X-P))\) on \(K\), with \(\epsilon>0\) and Euclidean nearest projection \(\Pi_K\), exists by Brouwer.
+At the fixed point the vector \(\epsilon J(X-P)\) lies in the outward normal cone and is nonzero.
+Thus \(\mathbf{n}=J(X-P)\) is an outward normal and \(P-J\mathbf{n}=X\), giving the incoming marking.
+Two such markings would have
+\((\mathbf{n}-\mathbf{n}')\cdot(P-P')=0\), inconsistent with strict support at distinct points.
+The inverse works with the other sign.
+Compactness, uniqueness and boundedness of offsets above bounded sets give continuity.
+At a boundary limit the only possible offset is zero, so the step extends by the identity there.
+We take the convention \(\II(p,p')=\langle D\nu\,p,p'\rangle\), so that convexity makes \(\II\) positive semidefinite.
+
+For a marking variation put \(p=dP,\ b=d\mathbf{n}=\nu\,dt+tD\nu\,p\). Then
+\begin{equation}\label{eq:sign}
+\omega(p-Jb,p+Jb)=2p\cdot b=2t\,\mathrm{II}(p,p)\ge0.
+\end{equation}
+The chart differentials \(p\pm Jb\) are invertible exactly when \(\mathrm{II}(J\nu,J\nu)>0\).
+Indeed a kernel vector gives \(p\cdot b=0\), hence \(D\nu\,p=0\) by semidefiniteness, and \(p=\mp dt\,J\nu\).
+The converse follows by substitution.
+Call these invertible steps regular.
+For \(\alpha=\omega(X,dX)/2\),
+\begin{equation}\label{eq:action}
+X_+^*\alpha-X_-^*\alpha
+   =P\cdot d\mathbf{n}-\mathbf{n}\cdot dP=d(P\cdot \mathbf{n})=d\big(\omega(X_-,X_+)/2\big).
+\end{equation}
+Here \(\mathbf n\cdot dP=0\). Taking the exterior derivative proves symplecticity wherever the step is regular.
+
+\subsection{Two dimension estimates}
+We will use the following dimension estimate twice, first for singular markings and later for the Gauss map.
+
+\begin{lem}\label{lem:rank}
+The nonflat zeros of a smooth vector-valued function lie in a countable union of smooth hypersurfaces. For a smooth map \(F\) between finite-dimensional smooth manifolds, the image of \(\{\rank DF\le r\}\) has Hausdorff dimension at most \(r\).
+\end{lem}
+\begin{proof}
+At a nonflat zero, choose a component with a nonzero derivative of least order \(k\ge1\). Omitting the final differentiation gives a scalar derivative vanishing there with nonzero gradient. Its regular zero locus is a hypersurface. Count all derivatives in a countable atlas.
+
+For the second assertion use induction on the source dimension \(a\), splitting the set by exact rank \(j\le r\). Rank \(a\) needs only local Lipschitz continuity. Where \(j<a\), use a nonzero minor to write the map locally as
+\[
+         (x,y)\longmapsto (x,H(x,y)),\qquad x\in\R^j,
+\]
+with \(D_yH=0\) at points of rank \(j\). This includes \(j=0\). The nonflat zeros of \(D_yH\) are covered by hypersurfaces as above. The restricted rank is at most \(j\) at the relevant points, so induction applies on each hypersurface.
+
+At the remaining points all positive order pure \(y\)-derivatives of \(H\) vanish.
+Subdivide a compact coordinate box into rectangles of side \(\epsilon\) in \(x\) and \(\epsilon^{1/k}\) in \(y\).
+In a rectangle meeting the remaining set, start at such a point and apply Taylor's theorem in \(y\) to order \(k-1\), then use the Lipschitz bound in \(x\).
+The image diameter is \(O_k(\epsilon)\).
+The number of rectangles is \(O(\epsilon^{-j-(a-j)/k})\).
+Letting \(k\) tend to infinity and taking countably many boxes proves the claim.
+\end{proof}
+
+\begin{cor}\label{cor:rank}
+For each form the set of initial points with a singular step at any finite time has Hausdorff dimension at most \(d-1\).
+The same bound holds for all nonflat regular primitive returns of the periods under consideration.
+If a set of contacts has surface measure zero, the set of initial points using one of them at any finite time has volume zero.
+\end{cor}
+\begin{proof}
+For a first singular step, the input is a critical value of the incoming projection.
+Take its inverse image by the preceding regular steps, which are locally diffeomorphic.
+The regular assertion follows by applying Lemma~\ref{lem:rank} to each displacement.
+A surface-null set times the offset interval is null by Fubini, and the marking map is locally Lipschitz.
+Pull back through the regular prefix as before, having already discarded singular itineraries.
+The smooth radial coordinates and invertible affine changes preserve these conclusions.
+\end{proof}
+
+\begin{cor}\label{cor:power}
+Fix a table, a form and a period \(q\). Suppose a compact subset \(C\) of the regular \(q\)-step domain avoids shorter returns and contains no flat \(q\)-return. Then for some \(\eta>0\),
+\[
+  \operatorname{vol}\{X\in C:|T^q X-X|\le\epsilon\}=O_C(\epsilon^\eta).
+\]
+\end{cor}
+\begin{proof}
+Near a zero some directional derivative of positive order \(k\) of a component is bounded away from zero.
+On each parallel line, \(k+1\) points in the sublevel set separated by at least \(s\) give an order-\(k\) divided difference bounded by \(C_k\epsilon/s^k\).
+The mean value theorem bounds its absolute value below by a positive constant.
+Taking \(s=C_0\epsilon^{1/k}\) with large enough \(C_0\) gives at most \(k\) intervals of length \(2s\) covering that section.
+Integrate along these lines and take a finite cover of the compact zero set, with \(\eta\) the minimum of the resulting exponents \(1/k\).
+Away from the zeros compactness suffices.
+\end{proof}
+
+\subsection{The signature argument for four steps}
+The area of a four-vertex polygon depends only on its two diagonals. To use this observation when some principal curvatures vanish, we first remove the directions in which all four contacts can translate together to first order.
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+Let \(X_i=T^i X_0\), \(F_i=D(T^i)(X_0)\), and write \(P_i,e_i,\mathbf n_i\) for the marking from \(X_{i-1}\) to \(X_i\).
+Suppose the return differential were the identity.
+Let \(X=(X_0,\ldots,X_3)\) be the polygon, and \(L\) the \(d\)-dimensional space of cyclic variations \(Y_i=F_i v\).
+Use the quadratic form
+\[
+ B(Y)=\sum_{i\bmod 4}\omega(Y_{i-1},Y_i)
+      =\omega(Y_0-Y_2,Y_1-Y_3).
+\]
+It is nonnegative on \(L\) by \eqref{eq:sign}. Summing \eqref{eq:action} telescopes because \(X_4=X_0\) and \(F_4=F_0\), giving \(dB_X(L)=0\). Translate the origin into the interior. Then \(B(X)=2\sum_i P_i\cdot\mathbf n_i>0\) by strict support. Let
+\[
+ Z=\bigcap_i\{z\in T_{P_i}\partial K:D\nu_i z=0\},\qquad
+ V=J(Z^\perp),\qquad r=\dim V=d-\dim Z .
+\]
+Every \(z\in Z\) is orthogonal to \(\nu_i\) and to the image of \(D\nu_i\) by symmetry of the shape operator.
+Thus \(e_i=J\mathbf n_i\) and each variation \(J\,d\mathbf n_i\) belong to \(V\).
+The diagonal pairs \(D(Y)=(Y_0-Y_2,Y_1-Y_3)\) and \(D(X)\) therefore belong to \(V^2\).
+The form on \(V^2\) given by \((a,b)\mapsto\omega(a,b)\) has radical \((V\cap V^\omega)^2\), as one sees by varying \(a,b\) separately.
+
+We claim that the variations in \(L\) mapped into the radical of the form on \(V^2\) are exactly the constant sequences in \(Z\).
+Indeed such a variation has \(B(Y)=0\).
+Every summand in \eqref{eq:sign} vanishes, so \(D\nu_i\,dP_i=0\) and \((Y_i-Y_{i-1})/2=\sigma_i e_i\).
+Both diagonal differences belong to \(V\cap V^\omega\), whence \(\sigma_i e_i+\sigma_{i+1}e_{i+1}\in V^\omega\).
+But
+\[
+  \omega(e_i,e_{i+1})=-\mathbf{n}_i\cdot(P_{i+1}-P_i)>0
+\]
+by strict support and \(P_{i+1}-P_i=e_i+e_{i+1}\).
+Consecutive contacts cannot coincide because the two positive offsets at the same contact could not sum to zero.
+Pairing the diagonal combination with \(e_i\) gives \(\sigma_{i+1}=0\).
+Thus the sequence is constant in \(Z\), and every such constant sequence is a solution by taking zero offset variations.
+
+The image of \(L\) after the radical quotient has dimension \(r\).
+Adding the positive orthogonal vector from \(D(X)\) gives a nonnegative space of dimension \(r+1\).
+Yet the quotient has signature \((s,s)\), with \(s=\operatorname{rank}(\omega|_V)\le r\), since negating one variable reverses the form and the radical has been removed.
+Projection onto a positive summand is injective on any nonnegative subspace of the nondegenerate quotient.
+This contradicts \(r+1>s\).
+Corollary~\ref{cor:rank} gives the dimension assertion.
+\end{proof}
+
+For later use, on the unit ball one has
+\begin{equation}\label{eq:ball}
+      TX=\exp\big(2\arccos(1/R)J\big)X,\qquad R=|X|>1 .
+\end{equation}
+Indeed, \(X=(I-sJ)P\) and \(TX=(I+sJ)P\), where \(|P|=1\) and \(s^2=R^2-1\). The angular advance is \(2\arctan s\), of strictly positive derivative in \(R\). Thus the sphere at \(R=\sec(\pi/q)\) consists of primitive \(q\)-points.
+
+\section{A relation between two contact jets}\label{sec:jet}
+Use the \(2d\) hemisphere charts on \(S^m\) obtained by omitting one coordinate and prescribing its sign. Write \(x\) for a chart coordinate, and
+\[
+  J^N h(x)=(\partial^\alpha h(x))_{|\alpha|\le N},
+  \qquad D_N=\binom{N+d-1}{d-1}.
+\]
+Here the jet includes the value. In an expression such as \(J^Nh(x+U)\) each entry is expanded in its full Taylor series at \(x\). We use the notation \(h\) both for a function on the sphere and for its coordinate expression.
+
+\begin{thm}[Comparison of two contacts]\label{thm:compare}
+For every \(d=2n\ge4\) and every \(q\ge4\) there are an integer \(N\) and a nonzero homogeneous polynomial \(P_{d,q}\) of positive degree over \(\Q\) in \(D_N\) variables with the following property.
+Choose two regular flat primitive \(q\)-returns, possibly for different tables \(K_f,K_{\tilde f}\) and different constant symplectic forms.
+Choose one contact on each orbit, with radial directions having chart coordinates \(x,y\), respectively.
+Then
+\begin{equation}\label{eq:pair}
+P_{d,q}\big(J^N f(x+U)-J^N\tilde f(y+V)\big)=0
+              \quad\text{in }\R[[U,V]],
+\end{equation}
+where the \(m\)-tuples \(U,V\) are independent. The same polynomial works with the second jet replaced by zero. For any finite list of periods one can take a common polynomial and choose the two periods independently from the list.
+\end{thm}
+
+The one-contact consequence says that the Taylor series of the gauge satisfies a polynomial differential equation.
+It is important that \eqref{eq:pair} gives all mixed derivatives at two independent base points.
+A relation just on the values of the two jets would give no estimate of arbitrary order when the base points approach one another.
+
+\subsection{Transporting the offset direction}
+Here and below identities at a flat return are Taylor identities. The use of a generic point in the proof will keep track of ranks that can drop at the center. Put \(X_i=T^i X_0\) as functions of phase coordinates, \(X_q=X_0\) formally. For each \(1\le i\le q\) write
+\[
+ \begin{gathered} F_i=DX_i,\quad e_i=(X_i-X_{i-1})/2,\quad P_i=(X_i+X_{i-1})/2,\\
+ R_i=F_{i-1}^{-1}F_i,\quad Z_i=F_i^{-1}e_i.
+\end{gathered}
+\]
+All these quantities are in the standard coordinates for the chosen form. The phase symplectic form \(\Omega\) is the same constant form in the initial coordinates. Each \(F_i\) is symplectic. Changing only the \(i\)-th offset at fixed contact gives
+\begin{equation}\label{eq:mark}
+F_{i-1}Z_i=-e_i,\quad R_i Z_i=-Z_i,\quad de_i(Z_i)=e_i,\quad
+ Q_i(w)=\Omega(w,R_iw)\ge0.
+\end{equation}
+The last inequality follows by applying \eqref{eq:sign} to the simultaneous variation \((F_{i-1}w,F_iw)\).
+The kernel of \(dP_i\) is the line \(\langle Z_i\rangle\).
+When \(de_i\) has full rank, \(Q_i\) is positive off that line.
+In fact the only extra null directions in \eqref{eq:sign} would come from a nonzero tangent vector in the kernel of \(D\nu\), which would make \(de_i\) singular.
+Call the full-rank indices strong and the rest deficient.
+In the argument below rank is taken over the fraction field of formal series.
+
+More explicitly, the simultaneous change of input and output \((-e_i,e_i)\) is obtained by multiplying the offset by \(1+\epsilon\) and differentiating at \(\epsilon=0\).
+Invertibility of both markings identifies its phase representative uniquely as \(Z_i\).
+This gives the first three identities in \eqref{eq:mark}.
+
+\subsection{Translation to the formal generic point}
+An accidental coincidence of two transported lines at the original point need not give an identity that we can differentiate.
+The same difficulty occurs for a rank drop at a single point.
+Let \(\zeta\) denote the original \(d\) formal phase increments and put \(\mathbb F=\operatorname{Frac}(\R[[\zeta]])\).
+Order the formal power series fraction field by the leading coefficient, using increasing total degree and then lexicographic order on monomials.
+This is multiplicative.
+A nonzero Taylor series of a smooth nonnegative function has positive leading coefficient in this order.
+Indeed one can choose positive integer weights realizing its least monomial uniquely.
+First encode lexicographic order among the finitely many monomials of that degree, then add a common sufficiently large integer to the weights so every higher degree costs more.
+Substitute the corresponding positive powers of a small real number and use Taylor's theorem beyond the resulting weighted order.
+Thus the principal minors expressing semidefiniteness in \eqref{eq:sign} remain nonnegative in this ordering.
+Nonzero minors at the original point remain nonzero, and strict characteristic positivity persists.
+Full rank of \(de_i\) now gives definiteness of the shape operator on the tangent space by the same algebra as above.
+Pass to a real closure if needed.
+
+For each series \(H\), apply the homomorphism
+\[
+    H\longmapsto \sum_{\alpha\ge0}
+       \frac{\partial^\alpha H(\zeta)}{\alpha!}z^\alpha
+       \quad\text{in }\mathbb F[[z]].
+\]
+It intertwines differentiation in \(\zeta\) with differentiation in \(z\).
+A vanishing constant coefficient after this translation means that the original series is identically zero.
+Thus proportionality of the constant transported vectors gives proportionality as fields in \(z\), and rank constraints at the new center hold identically.
+Inverses of nonzero components can be taken in the fraction field before translation.
+We keep the same symbols for the translated quantities.
+
+\subsection{The relative sign for coincident lines}
+If \(Z_j=cZ_i\) identically in the translated variables and both indices are strong, then \(c(0)>0\) in the chosen ordering. To see this, set \(\theta_i=\iota_{Z_i}\Omega\). The marking formula gives
+\[
+ \theta_i=\omega(e_i,de_i),\qquad
+ d\theta_i(v,w)=\tfrac12\Omega(v,(2I-R_i-R_i^{-1})w).
+\]
+Indeed \(\omega(e_i,dP_i)=0\), and \(de_i=F_{i-1}(R_i-I)/2\).
+Evaluate at the translated center.
+The line \(\langle Z_i\rangle\) and its symplectic orthogonal are invariant under \(R_i\), since \(R_i Z_i=-Z_i\).
+On the symplectic quotient \(Z_i^\Omega/\langle Z_i\rangle\), the induced \(R\) satisfies \(\Omega(w,Rw)>0\) off zero.
+In particular \(R+I\) is invertible.
+The Cayley transform \(L=(R-I)(R+I)^{-1}\) is Hamiltonian with \(\Omega(w,Lw)>0\), by writing \(w=(R+I)v\).
+Indeed \(\Omega((R+I)v,(R-I)v)=2\Omega(v,Rv)\), and the polarized form \(\Omega(w,Lw')\) is symmetric by symplecticity.
+Over the reals, if \(W\) represents \(\Omega\) and \(H=WL\), then \(H\) is positive definite and \(H^{1/2} L H^{-1/2}=H^{1/2} W^{-1}H^{1/2}\) is nonsingular and skew-symmetric.
+Hence the eigenvalues of \(R\) are conjugate unit pairs with real part strictly less than one.
+The induced endomorphism \((2I-R-R^{-1})/2\) therefore has positive trace, each conjugate pair contributing \(2(1-\operatorname{Re}\lambda)>0\).
+The quotient has dimension \(d-2>0\).
+On the common orthogonal space the term \(dc\wedge\theta_i\) vanishes.
+Thus the two induced forms differ by the factor \(c(0)\), and comparison of the two positive traces gives the sign.
+These finite matrix implications also hold over real closed fields, by transfer for real closed fields \cite{BCR}. Indeed the assertion that the quotient trace is positive under the stated matrix inequalities is first order in each fixed dimension.
+
+\subsection{Variations of the leading coefficients}
+Our objective is a bound on the number of algebraically independent coefficients that can appear at each order.
+In characteristic zero we can measure this number by differentiating the algebraic relations over the field generated by lower orders.
+This argument requires no deformation of a given orbit through actual orbits.
+
+Let \(K_k\) be the field over \(\mathbb Q\) generated by the coefficients of the vertex maps through order \(k\) at this generic point, counting \(X_0,\ldots,X_{q-1}\).
+Fix \(k>3q\).
+Take any field derivation \(\delta\) killing \(K_{k-1}\), extended to the coefficient field, acting coefficientwise in \(z\).
+It commutes with differentiation in \(z\).
+Set
+\[
+ W_i=F_i^{-1}\delta X_i,\qquad w_i=W_i-W_{i-1}.
+\]
+Then \(W_q=W_0=0\), since \(X_0\) is the initial affine coordinate with constant term fixed by \(\delta\).
+The fields start in degree at least \(k\), and their contractions with \(\Omega\) are closed, by varying \(X_i^*\omega=\Omega\).
+Indeed the variation of the pullback is \(d(\omega(\delta X_i,dX_i))=d(\iota_{W_i}\Omega)\).
+Use the bracket \([W,Z]=DZ\,W-DW\,Z\).
+Vary the incoming and outgoing equations for \(Z_i\) separately to get
+\begin{equation}\label{eq:vary}
+\begin{split}
+ \delta Z_i&=[W_{i-1},Z_i]-\tfrac12 R_iw_i
+            =[W_i,Z_i]+\tfrac12 R_i^{-1}w_i,\\
+ [w_i,Z_i]&=-\tfrac12(R_i+R_i^{-1})w_i,\qquad \sum_i w_i=0.
+ \end{split}
+\end{equation}
+For example, \(\delta e_i=de_i W_{i-1}+F_iw_i/2\). Differentiate \(F_{i-1}Z_i=-e_i\) first by \(\delta\), then separately in direction \(W_{i-1}\). Subtract the equations, using
+\[
+   (\delta F_{i-1})Z_i=(DF_{i-1}[W_{i-1}])Z_i+F_{i-1}DW_{i-1}Z_i
+\]
+by symmetry of second derivatives. This gives the first bracket formula. The outgoing computation uses \(\delta e_i=de_i W_i+F_{i-1}w_i/2\).
+
+Write \(a_i=Z_i(0)\), and use a subscript after a comma for homogeneous terms. In degrees \(k-1,k\), \eqref{eq:vary} gives
+\begin{equation}\label{eq:directionder}
+\partial_{a_i}w_{i,k}=0,\qquad \partial_{a_i}^{\,3}w_{i,k+1}=0.
+\end{equation}
+For the second assertion, \(\partial_{a_i}w_{i,k+1}\) is a constant matrix times \(w_{i,k}\) minus \(Dw_{i,k}Z_{i,1}\). Two further derivatives in direction \(a_i\) annihilate it.
+
+\subsection{An additional equation at a deficient contact}
+For \(D_i=de_i(0)\) deficient, all minors one size above its rank vanish identically before variation. The tangent equation for this rank constraint in degree \(k-1\) gives
+\begin{equation}\label{eq:rank}
+D w_{i,k}(z)\,u\in\operatorname{im}(R_i(0)-I)
+           \quad\text{for every }u\in\ker(R_i(0)-I).
+\end{equation}
+In detail, first reduce \(D_i\) to an identity block and a zero block by constant row and column operations on the \emph{linearized equation}. The change in \(de_i\) starts at degree \(k-1\), so at that degree only the constant cofactors enter.
+The derivatives of the enlarged minors require the bottom-right block of the degree-\((k-1)\) change of \(de_i\) to be zero.
+Equivalently the change sends the kernel into the image.
+In \(\delta e_i=de_i W_{i-1}+F_i w_i/2\) the first term contributes only to the image at that degree.
+Finally \(D_i=F_{i-1}(0)(R_i(0)-I)/2\), and \(R_i(0)\) maps \(\im(R_i(0)-I)\) onto itself.
+This proves \eqref{eq:rank}. The rank condition is used only when the rank defect persists formally.
+
+\section{Counting the independent coefficients}\label{sec:count}
+If the \(q\) lines were pairwise distinct, one could differentiate \(\sum_i w_{i,k}=0\) once along each of the other \(q-1\) lines to isolate a single term, by \eqref{eq:directionder}. For coincident lines this operation loses the term of interest.
+Instead we keep a whole class of proportional vectors and use the variations of the proportionalities themselves.
+
+\subsection{Separating the other lines}
+Partition the indices into classes \(I\) of proportional \(a_i\).
+For consecutive members \(i<j\) of a class in ordinary index order, \(Z_j=cZ_i\) with \(c\) a nonzero series unit.
+Use the outgoing expression for \(i\) and incoming one for \(j\) in \eqref{eq:vary}. Vary proportionality and project modulo the line of \(Z_i\).
+The variations of \(c\) and the bracket term differentiating \(c\) disappear, leaving
+\begin{equation}\label{eq:pairvary}
+-R_i^{-1}w_i-c^{-1}R_j w_j+
+            2\sum_{i<l<j}[w_l,Z_i]\equiv0\pmod{Z_i}.
+\end{equation}
+Here \(W_{j-1}-W_i=\sum_{i<l<j}w_l\). Use a series projection with kernel \(\langle Z_i\rangle\), obtained by dividing by a unit component of \(Z_i\). Apply the constant coefficient operator
+\[
+        \mathcal L_I=\prod_{l\notin I}\partial_{a_l}^{\,3},
+        \qquad r=3(q-|I|)
+\]
+to the degree \(k\) part of the projected equality.
+Every \(l\) in the sum is outside \(I\).
+After projection, the bracket for this index contributes constant multiples of derivatives of \(w_{l,k+1}\), or coefficients of degree at most one times \(w_{l,k}\) or its derivatives.
+This includes terms from the varying projection.
+By \eqref{eq:directionder} the third derivative along \(a_l\) annihilates both kinds of terms.
+In particular a linear factor from the projection costs at most one differentiation.
+Set \(b_i=\mathcal L_I w_{i,k}\) for \(i\in I\).
+With matrices and scalars now at the center, one has
+\begin{equation}\label{eq:class}
+\sum_{i\in I} b_i=0,\qquad
+ R_i^{-1} b_i+c^{-1}R_j b_j=0 \pmod{a_i}.
+\end{equation}
+The first equality follows from \eqref{eq:vary} and \eqref{eq:directionder}. The \(b_i\) are homogeneous of degree \(k-r\) on the \(m\)-dimensional quotient by the common line.
+Their contractions with \(\Omega\) are closed in the original variables, and \eqref{eq:rank} still holds with \(b_i\) in place of \(w_{i,k}\).
+
+\subsection{An injective symbol}
+\begin{lem}\label{lem:symbol}
+For each class \(I\), the system given by the derivatives of \eqref{eq:class}, closedness of \(\iota_{b_i}\Omega\) and the constraints \eqref{eq:rank} for \(b_i\) has injective symbol at some nonzero covector of the quotient by the common line.
+\end{lem}
+\begin{proof}
+Differentiate \eqref{eq:class} and consider the first-order constant coefficient system consisting of these differentiated equations, closedness and \eqref{eq:rank}. In its symbol replace each derivative by a covector \(\xi\ne0\) annihilating the common line.
+Write \(\xi=\iota_v\Omega\).
+Closedness gives \(b_i\) symbol values \(\lambda_i v\), since the wedge with \(\xi\) vanishes.
+Writing \(A\) for the common line, choose \(v\in A^\Omega\setminus A\).
+For each deficient index choose \(0\ne u_i\in\ker(R_i-I)\).
+This vector is independent of \(a_i\), on which \(R_i\) acts by \(-1\).
+As \((A^\Omega)^\Omega=A\), each excluded condition cuts out a proper hyperplane in \(A^\Omega\).
+We may therefore also impose \(\xi(u_i)\ne0\) for all these finitely many choices.
+Since
+\[
+                 \operatorname{im}(R_i-I)=\ker(R_i-I)^\Omega
+\]
+by symplecticity (inclusion followed by dimension), the equation \(\xi(u_i)\lambda_i v\in\im(R_i-I)\) from \eqref{eq:rank} forces \(\lambda_i=0\) at every deficient index.
+
+At the symbol, the differentiated equations \eqref{eq:class} imply the original algebraic constraints on the amplitudes because \(\xi\ne0\). Pairing the second with \(v\in A^\Omega\) and using \(\Omega(v,R_i^{-1}v)=-Q_i(v)\) gives
+\[
+       \lambda_i Q_i(v)=c^{-1}\lambda_j Q_j(v).
+\]
+If a deficient index occurs, the zeros propagate to all strong neighbors along the chain, since their \(Q\)'s are strictly positive.
+Otherwise \(c>0\) at every link, so all nonzero amplitudes would have the same sign.
+Their sum is zero.
+The singleton case follows from the sum alone.
+This proves injectivity.
+\end{proof}
+
+\subsection{From the symbol to a jet bound}
+In coordinates on the quotient with first covector \(\xi\), a constant left inverse of the symbol expresses the first derivatives in that coordinate via the remaining derivatives.
+More explicitly, writing the system as \(\sum_{j=1}^m M_j\partial_j b=0\) and \(L M_1=I\), we have
+\[
+   \partial_1 b=-\sum_{j=2}^m L M_j\partial_j b .
+\]
+The coefficient of each successive power of the first coordinate is determined by the preceding power.
+Hence the homogeneous polynomials are recovered from their restrictions to the first coordinate hyperplane.
+Thus there are at most \(d|I|\binom{k-r+d-3}{d-3}\) free coefficients in the \(b_i\).
+Each factor of \(\mathcal L_I\) is a nonzero directional derivative on the quotient and surjects on homogeneous polynomials of one degree less by integration in that direction.
+The kernel dimension per scalar component after all \(r\) differentiations is at most \(r\binom{k+d-3}{d-3}\) by telescoping the differences of \(\binom{k+d-2}{d-2}\) in \(k\).
+Summing gives
+\begin{equation}\label{eq:count}
+\operatorname{trdeg}_{K_{k-1}} K_k
+       \le qd(3q+1)\binom{k+d-3}{d-3}.
+\end{equation}
+Indeed, \(w_{i,k}\) recover the variations of all degree \(k\) vertex entries by summation and multiplication by the constant \(F_i(0)\).
+The dimension of the space of those variations over the ambient field equals the transcendence degree increment.
+To see this, assign values arbitrarily on a transcendence basis selected from the new coefficients, extend the basis to the ambient field and differentiate algebraic elements by their minimal polynomials in characteristic zero.
+
+For \(N>3q\) set
+\begin{equation}\label{eq:bound}
+\begin{aligned} B_N&=d^2+d+qd\binom{3q+d}{d}
+                  +qd(3q+1)\binom{N+d-2}{d-2},\\
+ D_N&=\binom{N+d-1}{d-1}.\end{aligned}
+\end{equation}
+We count vertex coefficients through degree \(3q\) without constraints.
+The last term in \(B_N\) bounds the sum in \eqref{eq:count} by the binomial summation formula.
+The term \(d^2+d\) allows an arbitrary affine change from standard symplectic to physical coordinates.
+At the generic point write \(Y=LP_i+b\) in physical coordinates.
+Since \(dP_i\) has rank \(m\) and the physical radial direction is transverse to the boundary, the projected chart of \(Y/|Y|\) has rank \(m\), and the gauge there is \(1/|Y|\).
+Restrict to \(m\) independent phase columns and invert the chart order by order.
+The norm uses a square root with nonzero constant term.
+After that adjunction the inversion uses only the inverse of the chosen first derivative matrix and polynomial operations at each step.
+Thus every entry of the gauge jet through order \(N\) is algebraic over the translated vertex coefficients through \(N\) and the affine data.
+Formula \eqref{eq:count} therefore bounds its transcendence degree by \(B_N\).
+A fixed choice of \(N>3q\) satisfying
+\begin{equation}\label{eq:size}
+D_N>2B_N+1
+\end{equation}
+always exists since the degrees in \(N\) differ by one.
+
+\section{One polynomial for all tables and forms}\label{sec:poly}
+
+\subsection{Finite algebraic conditions}
+A pointwise bound on transcendence degree by itself would allow the polynomial relation to vary with every return. We give the uniformity argument explicitly.
+
+Form a finite set of tests on polynomial jets \(X_0,\ldots,X_{q-1}\) through order \(N+1\) in \(z\). Use \(X_0=x_0+z\), \(X_q=X_0\). Require the following.
+\begin{enumerate}
+\item The \(F_i\) are symplectic through degree \(N\), and the two equations \(F_iZ_i=e_i,\ F_{i-1}Z_i=-e_i\) hold through degree \(N\), with nonzero center offsets. Inverses of series matrices are computed by their invertible constant terms.
+\item Record the ranks of \(D_i=de_i(0)\). All minors one size larger must vanish in \(de_i\) through degree \(N\). For full-rank indices require \(Q_i\) positive off the ray at the center.
+\item Partition by proportional center rays. Within each class impose proportionality of the corresponding series fields through degree \(N\), and require the ratio at zero positive for strong pairs.
+\item Select an index, an invertible \(L\), a vector \(b\), a sphere chart and independent columns as after \eqref{eq:bound}. Require the radial projection to have the specified rank and the chart to be defined, and output the scalar jet in those variables through order \(N\).
+\end{enumerate}
+All conditions use finitely many rational polynomial equalities and inequalities, allowing elimination of auxiliary variables.
+There are finitely many rank, column and partition choices.
+Let \(S_N\subset\mathbb R^{D_N}\) be the union of the outputs.
+The translated points of Section~\ref{sec:jet} satisfy these tests over a real closed extension.
+The rank and proportionality tests need not hold at the original center of a flat return.
+This is the reason for translating before applying them.
+
+Every real output also has transcendence degree at most \(B_N\).
+Indeed the variation proof needs only the listed tests.
+In \eqref{eq:vary} the identities through degree \(k\) use at most \(k+1\) vertex orders.
+In \eqref{eq:pairvary} the proportionality is needed only through degree \(k\).
+Closedness for the leading variation uses degree \(k-1\) of symplecticity.
+The rank equation uses the varied minors through degree \(k-1\).
+For clarity, when \(k=N\) the terms involving \(w_{i,N+1}\) require \(X_i\) through order \(N+1\) only.
+Indeed \(W_i=F_i^{-1}\delta X_i\) starts at order \(N\), so only the first two homogeneous parts of \(F_i^{-1}\) enter these terms.
+The coefficient involving \(DZ_i\) in a bracket is multiplied by a field of order at least \(N\).
+Thus every derivation of the coefficient field fixing lower orders is subject to the same bounds, whether or not the finite tuple extends to a solution.
+In particular no assumption of analyticity enters \eqref{eq:count}.
+
+\subsection{The cone of differences}
+By quantifier elimination over real closed fields \cite{BCR}, \(S_N\) is semialgebraic over \(\mathbb Q\). So is the cone
+\[
+            C_N=\{s(A-B):A,B\in S_N\cup\{0\},\ s\in\mathbb R\}.
+\]
+Each of its points has transcendence degree at most \(2B_N+1\).
+By \eqref{eq:size} it has empty interior, as every nonempty open box contains a tuple algebraically independent over \(\mathbb Q\).
+A semialgebraic set over \(\mathbb Q\) with empty interior lies in a nonzero rational polynomial zero set.
+To see this, take a quantifier-free sign description and multiply its nonzero nonconstant test polynomials.
+Away from their zeros membership is locally constant.
+For the cone take a nonzero homogeneous part of the product, which still vanishes by scaling.
+This gives \(P_{d,q}\) of positive degree.
+The construction is finite but no practical degree estimate is asserted.
+
+Now take two returns and use independent phase increments \(\zeta,\tilde\zeta\) to form the common field
+\(\operatorname{Frac}(\R[[\zeta,\tilde\zeta]])\).
+The ordering of Section~\ref{sec:jet} restricts to the required order on each block.
+The vanishing assertion is universal over the finite tests, with rational coefficients, so it transfers to the real closure of this field.
+The jet entries computed by the tests are the Taylor series of the actual gauge derivatives at the moving contacts.
+Indeed, in the notation of Section~\ref{sec:count}, one has \(f(Y/|Y|)=1/|Y|\) as germs before translation, and the translated identity determines every derivative by the chosen inversion.
+To spell out the last descent, let \(\phi(\zeta),\tilde\phi(\tilde\zeta)\) denote the two projected contact charts.
+We have shown that the left side of \eqref{eq:pair} vanishes under
+\[
+       U=\phi(\zeta)-\phi(0),\qquad
+       V=\tilde\phi(\tilde\zeta)-\tilde\phi(0).
+\]
+This substitution is injective.
+Each block has a nonsingular \(m\)-column minor, and freezing the other variable gives a formal right inverse in that block.
+The polynomial identity pulls back to \eqref{eq:pair}. Choosing the second vector zero in the cone gives the single-jet conclusion.
+Taking the union of the tests for a finite list and choosing \(N\) by \eqref{eq:size} with the maximum of their bounds gives the final assertion of Theorem~\ref{thm:compare}.\unskip\nobreak\hfill\qedsymbol
+
+\subsection{Limits of increasingly high orders}
+To bound the detection order uniformly, we must allow the form and the orbit to vary without compactness. We retain only the gauge and one contact direction in the limit.
+For fixed \(q\) let \(\mathcal A_{q,b}\) consist of pairs (smooth gauge, contact direction) arising at a regular primitive \(q\)-return whose displacement derivatives through order \(b\) vanish, for some constant symplectic form.
+Taking closures in \(C^\infty(S^m)\times S^m\), put
+\[
+                \mathcal A_q=\bigcap_{b\ge1}\overline{\mathcal A_{q,b}}.
+\]
+\begin{prop}\label{prop:limit}
+Equation \eqref{eq:pair} holds for any two members of \(\mathcal A_q\), even if their limiting directions are no longer regular or their limit functions are no longer admissible.
+This is an assertion about jets of the limit functions.
+The same conclusion holds with a single jet or with two periods from a finite list, using the corresponding polynomial of Theorem~\ref{thm:compare}.
+\end{prop}
+\begin{proof}
+Choose two approximating sequences, with orders at least \(b\) at stage \(b\).
+This is possible since the product topology is metrizable and the sets decrease with \(b\).
+Use the same projected charts for all sufficiently late stages.
+For each sequence record all Taylor coefficients in actual regular markings and vertex maps, the affine matrices, gauges, graph data and the selected directions.
+Include the inverse chart coefficients.
+There are countably many real sequences involved.
+Pass to a diagonal subsequence on which each rational polynomial in finitely many of these entries has eventually constant sign, including zero as a sign.
+The ring generated over \(\Q\) by these sequences modulo eventual equality is an ordered domain.
+Indeed every nonzero polynomial expression in the quotient is eventually strictly positive or eventually strictly negative, and these signs respect addition of positive elements and multiplication.
+Take its fraction field.
+This construction preserves algebraic equalities and strict signs at each fixed finite order, without requiring boundedness or a lower bound on nonzero minors.
+
+The coefficient lists in this field define two formal return identities, because every fixed order eventually closes.
+The constant offsets and invertible minors used at the original centers stay nonzero in the field, even if they tend to zero in \(\R\).
+The signs needed after the formal translation are preserved as well.
+Each first nonzero coefficient of a principal minor has only finitely many predecessors in the chosen monomial order.
+Those predecessors are eventually zero, so positivity of the leading coefficient follows from the actual nonnegative germs at the approximating stages.
+The contact and normal equations, chart inversions, and full-rank implications of Section~\ref{sec:jet} apply over this ordered field.
+Therefore the same finite tests and transferred polynomial apply to the two formal identities.
+Each Taylor coefficient in \eqref{eq:pair} is then zero in the field, hence eventually zero on the subsequence.
+Taking ordinary limits in that coefficient uses only finitely many derivatives of the two converging gauges at converging directions.
+This proves the claim.
+\end{proof}
+
+\section{Exceptional parameters and analytic perturbations}\label{sec:exception}
+
+\begin{defn}
+Call a chart Taylor series \emph{differentially algebraic} if some nonzero polynomial with real constant coefficients in finitely many of its partial derivatives, including order zero, vanishes as a formal series.
+Call a function \emph{differentially transcendental at every point} if there is no such relation at any point in any of the specified charts.
+\end{defn}
+
+\begin{thm}\label{thm:multi}
+Let \(g_1,\ldots,g_p\) be smooth functions on \(S^m\) such that every combination \(g(a)=\sum_{i=1}^p a_i g_i\) with \(a\ne0\) is differentially transcendental at every point.
+Set \(f_a=f+g(a)\) for any smooth \(f\).
+The three conclusions of Theorem~\ref{thm:line} hold in \(\R^p\), using bounded sets in place of bounded intervals and retaining admissible gauges.
+The countability assertion alone holds for any collection of admissible gauges whose pairwise differences have the stated property.
+\end{thm}
+
+\begin{proof}
+Let \(E_{a,q}=\{u:(f_a,u)\in\mathcal A_q\}\).
+It contains every direction used by a flat regular primitive return of period \(q\), for any constant symplectic form.
+If \(u\in E_{a,q}\cap E_{b,r}\), use Proposition~\ref{prop:limit} to apply \eqref{eq:pair} with the two periods and set the two chart increments equal.
+The Taylor series of the difference of the gauges at \(u\) then satisfies a nontrivial constant-coefficient polynomial differential equation.
+Under the difference hypothesis in the theorem this forces \(a=b\).
+
+The set of parameters for which \(E_{a,q}\ne\varnothing\) is closed in the finite-dimensional coefficient space by continuity and compactness of the sphere.
+If the fiber is empty, the compact set \(\{f_a\}\times S^m\) misses one of the nested closed sets \(\overline{\mathcal A_{q,b}}\) by compactness.
+Its complement contains a product of a smooth neighborhood of \(f_a\) with the entire sphere.
+This proves the local uniformity in the theorem.
+Write \(E_q(f)\) for this closed parameter set.
+
+If the periodic union has positive volume for some form, one period already has positive volume.
+By Corollary~\ref{cor:rank} positive volume remains after excluding singular and nonflat returns.
+The flat regular primitive set for this choice of form and period is Borel by its derivative equalities in regular charts.
+Choose a compact subset of positive volume in the corresponding flat set.
+Its first-contact image is compact of positive surface measure by the marking chart.
+Here we use radial directions to identify the different boundaries with \(S^m\).
+The disjointness proved above gives pairwise disjoint compact subsets of a sphere of finite measure, each of positive measure.
+There are at most countably many, also for the more general collection.
+We have made no measurability assumption on a union over forms.
+
+For the box dimension bound fix \(q\) and assume \(|a|,|b|\le M\).
+Work in a closed coordinate ball contained in a larger chart and identify directions with their coordinates.
+Finitely many such patches suffice.
+For \(u\in E_{a,q}, v\in E_{b,q}\) in this patch, all derivatives of
+\[
+                 H_{a,b}(x,y)=P_{d,q}(J^N f_a(x)-J^N f_b(y))
+\]
+vanish at \((u,v)\). On the diagonal,
+\begin{equation}\label{eq:diagonal}
+H_{a,b}(x,x)= |a-b|^h P_{d,q}(J^N g(\lambda)(x)),\quad
+       h=\deg P_{d,q},\quad \lambda=(a-b)/|a-b|
+\end{equation}
+when \(a\ne b\).
+At every \(x,\lambda\) on the compact patch times the unit sphere in coefficient space, some \(x\)-derivative of the second factor is nonzero by hypothesis.
+Compactness gives an order \(l\) and \(\delta>0\) so the maximum absolute value through order \(l\) is at least \(\delta\) everywhere.
+For any integer \(s>0\), apply Taylor's theorem in \(y\) from \(v\) to \(u\) to each diagonal differential operator \((\partial_x+\partial_y)^\alpha H_{a,b}\), \(|\alpha|\le l\).
+All required derivatives are uniformly bounded on the larger compact patch for bounded coefficients.
+Hence
+\begin{equation}\label{eq:modulus}
+\delta |a-b|^h\le C_s |u-v|^s.
+\end{equation}
+Thus the unique parameter above a direction, on the subset where it exists, satisfies a bound of every positive integer order in the distance between directions.
+A cover by \(O(r^{-m})\) cubes of side \(r\) yields parameter images of diameter \(O_L(r^L)\) for every \(L\), by taking \(s=hL\).
+Thus the upper box dimension of this parameter image is at most \(m/L\) for all \(L\).
+Taking a finite union over patches proves the assertion about bounded parts of \(E_q(f)\).
+Packing dimension is bounded above by upper box dimension on bounded sets and is countably stable.
+Equivalently, use its characterization by the infimum over countable bounded covers of the supremum of their upper box dimensions.
+This gives packing dimension zero after taking the union over bounded parameter ranges and periods.
+Outside this union Corollary~\ref{cor:rank} applies to each form separately.
+\end{proof}
+
+\subsection{A finite set of periods}
+For finitely many periods use a common \(P\) from Theorem~\ref{thm:compare}.
+The proof of \eqref{eq:modulus} on a line only requires \(P(J^N g)\) to be nowhere flat in each chart.
+An even polynomial of degree at most \(2N\) with rational coefficients suffices.
+At the center of a hemisphere omitting \(u_j\), use monomials of degree at most \(N\) in the retained coordinates, multiplying odd-degree monomials by \(u_j\).
+Since \(u_j=\pm1\) there, the jets span by triangularity.
+Thus \(P(J^N g)\ne0\) at all chart centers is a finite intersection of dense algebraic open conditions.
+Choose rational coefficients near the constant 1, keeping \(g\) and \(\nabla_S^2g+g\,\mathrm{Id}\) positive.
+Analyticity on each connected hemisphere gives the claim.
+
+\subsection{A single direction for unbounded periods}
+We use an exponential series whose frequencies distinguish the terms of highest degree in any proposed differential equation.
+Choose a sequence of rational points \(r_j\) in \((0,1)^m\), indexed from 1, and labels \(c(j)\in\mathbb N_{>0}\) so that for each label every rational point occurs infinitely often.
+For definiteness, write each coordinate as a reduced positive fraction and order triples (label, point, positive repetition number) by the sum of the label, the repetition number and all numerators and denominators, resolving ties lexicographically on these integer lists.
+With \(p_j\) the \(j\)-th prime set
+\[
+           v_j=r_j+\frac{\sqrt{p_j}}{2^{j+1}p_j}(1,0,\ldots,0).
+\]
+These bounded vectors are linearly independent over \(\mathbb Q\).
+In any finite relation use the sign changes of individual square roots in the multiquadratic field, permitted by independence of prime square classes.
+For an elementary justification, in a tower adjoining these roots, if the next prime were a square, its square root would be an eigenvector for all preceding sign changes.
+The products of distinct preceding roots form a basis of distinct characters by induction.
+Squaring a rational multiple of one such product cannot yield the next prime.
+The degree therefore doubles and the sign changes extend.
+For each label the set of these vectors has the whole cube in its closure, since the irrational displacements tend to zero.
+On the sphere in \(\mathbb R^{m+1}\), writing \(x\) for the first \(m\) coordinates, take
+\begin{equation}\label{eq:direction}
+g_i(u)=1+\gamma_d\sum_{c(j)=i}2^{-j}\cosh(v_j\cdot x).
+\end{equation}
+We take \(g=g_1\) for Theorem~\ref{thm:line}. The sum is entire in \(x\) by locally uniform convergence, also for all its derivatives.
+Take \(\gamma_d=2^{-8d}\) for all labels.
+Since \(|v_j|\le2\sqrt d\), the value, gradient and spherical Hessian of \(g_i-1\) are each bounded in norm by \(2^{-8d}(1+2\sqrt d+4d)e^{2\sqrt d}<1/4\).
+The spherical Hessian here includes the normal derivative term from restricting to the sphere.
+Thus \(g_i>0\) and the spherical form \(\nabla_S^2 g_i+g_i\,\mathrm{Id}\) is positive definite.
+This form is the tangent part of the Hessian of the degree-one homogeneous extension at unit radius.
+Indeed the extension is \(G_i(ru)=r g_i(u)\) for \(r>0\), with \(G_i(0)=0\).
+Homogeneity gives the radial kernel, and differentiating along unit great circles gives the asserted tangent Hessian.
+Convexity follows on every line, including those through zero by positivity.
+The level \(G_i=1\) is transverse to the rays by Euler's identity, so the Hessian restricted to its tangent space is positive definite.
+If \(f\) is admissible, its homogeneous extension is the convex Minkowski functional of \(K_f\).
+Adding a positive multiple of \(G_i\) preserves positivity and gives the same strict tangent inequality.
+
+Suppose \(P(J^N g(a)(x))=0\) on an open hemisphere chart for a nonzero coefficient vector \(a\) and a nonzero polynomial \(P\) of degree \(h\).
+The identity would hold for all complex \(x\) by analyticity.
+Degree zero is impossible.
+Evaluating at \(x=iy\) gives an absolutely convergent sum of exponentials in real \(y\) with frequencies sums of at most \(h\) signed \(v_j\)'s.
+A constant term is allowed.
+The coefficient at each frequency is zero, by multiplying by the opposite exponential and averaging over expanding cubes, using absolute convergence.
+
+Choose distinct indices \(j_1,\ldots,j_h\) with common label \(i\) such that \(a_i\ne0\).
+Rational independence forces each representation of \(v_{j_1}+\cdots+v_{j_h}\) by at most \(h\) signed frequencies to use these same indices with positive signs.
+Put \(M(v)=(v^\alpha)_{|\alpha|\le N}\).
+If \(B_h\) is the symmetric polarization of the degree-\(h\) part \(P_h\), the coefficient is
+\[
+   h!\left(\prod_{\ell=1}^h a_i\gamma_d 2^{-j_\ell-1}\right)
+       B_h\big(M(v_{j_1}),\ldots,M(v_{j_h})\big).
+\]
+The scalar prefactor is nonzero.
+Every open subcube contains infinitely many indices of the chosen label.
+By density this multilinear form vanishes for every choice of \(h\) points of the cube.
+The displayed vectors span, since a linear functional annihilating them is a polynomial vanishing on a cube.
+Thus \(P_h=0\), a contradiction.
+
+\subsection{Changing the sphere chart}
+Here is the growth estimate needed both for chart changes and for the construction in Section~\ref{sec:sharp}.
+
+\begin{lem}\label{lem:leader}
+Let \(h\) be an analytic germ in \(m\) variables with a polynomial differential relation over \(\R\). In the fraction field of analytic germs,
+\[
+      \trdeg_{\R}\R(\partial^\alpha h:|\alpha|\le k)=O(k^{m-1}).
+\]
+\end{lem}
+\begin{proof}
+Order the derivatives first by total degree and then lexicographically.
+Take the first derivative \(\partial^\beta h\) algebraic over its predecessors.
+Clear denominators in its minimal polynomial.
+The derivative of that polynomial with respect to its last variable, evaluated on the germs, is nonzero by separability.
+For each \(\gamma\ne0\), applying \(\partial^\gamma\) to the relation gives this same coefficient times \(\partial^{\beta+\gamma}h\), plus terms involving only earlier entries.
+Indeed the order is preserved by addition of multi-indices, and splitting the differentiations reduces the order on each factor.
+Thus only the entries outside \(\beta+\mathbb N^m\) can contribute to the transcendence degree, with \(\mathbb N\) here including zero.
+Through order \(k\ge|\beta|\) their number is
+\(\binom{k+m}{m}-\binom{k-|\beta|+m}{m}\).
+\end{proof}
+
+An identity of formal germs for \(g(a)\) in any chart would be an analytic identity on a neighborhood.
+Restrict to an overlap with a hemisphere on which the first \(m\) coordinates \(x\) are a chart.
+The change of variables and all its derivatives are algebraic over the field generated by \(x\).
+By the chain rule and Lemma~\ref{lem:leader}, the transcendence degree of the \(x\)-jets through order \(k\) would be at most \(m+O(k^{m-1})\).
+The exponential argument gives independence of all \(\binom{k+m}{m}\) of these germs, a contradiction.
+
+Theorem~\ref{thm:multi} now gives Theorem~\ref{thm:line}.
+Taking increasing finite lists proves countability of the positive-volume exceptions even for all finitely supported vectors.
+For fixed \(q\), the projection of \(\mathcal A_q\) on admissible gauges is relatively closed by compactness of \(S^m\) and has empty interior by the bound along positive segments in direction \(g_1\).
+
+\clearpage
+\section{A continuation test for an individual table}\label{sec:continue}
+The constant gauge of the unit sphere satisfies many differential relations, yet its periodic spheres have zero volume.
+This suggests a second test based on the global geometry of analytic tables.
+We say a contact has an \emph{analytic continuation} if, in local graph coordinates with matching outward coorientation, its Taylor series is that of the boundary of a compact strictly convex body with real analytic boundary.
+The actual smooth graph need agree only to infinite order.
+
+\begin{mainthm}[One unrestricted contact]\label{thm:continue}
+A regular primitive return of period \(q\ge4\) cannot be flat if all but at most one of its contact occurrences have analytic continuations. Each continuation may use a different body. No common interior point or everywhere positive curvature is required.
+\end{mainthm}
+
+The known steps will reconstruct an analytic germ at the remaining contact.
+We shall then increase the offset along its outgoing rays.
+To force a boundary tangency on a suitable ray, we must exclude singular steps in the open exterior.
+The estimate \(d-1\) of Corollary~\ref{cor:rank} would allow a singular set meeting every ray.
+We first prove a smaller bound.
+
+\subsection{Singularities of finite type}
+Let
+\[
+   \mu(P)=\mathrm{II}_P(J\nu,J\nu),\qquad \mathcal C=\{P:\mu(P)=0\}.
+\]
+Call a boundary point of \emph{finite type} if no tangent line has infinite order of contact there.
+In particular all points of a compact real analytic strictly convex table have finite type.
+Indeed a flat line restriction of a local defining function would give a boundary segment.
+\begin{prop}\label{prop:finite}
+On any smooth table, \(\nu(\mathcal C)\) has Hausdorff dimension at most \(n-1\).
+The contacts themselves, restricted to finite-type points of \(\mathcal C\), are covered by countably many smooth submanifolds of dimension at most \(n-1\).
+Consequently for a finite-type table the set of exterior points having a singular step anywhere in a finite itinerary has Hausdorff dimension at most \(n\).
+This last estimate also holds for a prescribed finite list of such tables on its common itinerary domain.
+Both \(n-1\) and \(n\) are sharp.
+\end{prop}
+\begin{proof}
+On the unit sphere write \(\alpha_\xi(v)=\langle J\xi,v\rangle\). For a tangent vector \(v\) on the boundary, Cauchy--Schwarz for the nonnegative second form gives
+\[
+        |(\nu^*\alpha)(v)|^2
+            =|\mathrm{II}(J\nu,v)|^2\le\mu\,\mathrm{II}(v,v).
+\]
+Let \(S\) be a smooth submanifold of the boundary.
+If \(\mu|_S\) is flat at a point, all coefficients of \((\nu|_S)^*\alpha\) are flat there, as are those of its exterior derivative.
+Thus \(d\nu(TS)\) lies in \(\{\nu,J\nu\}^\perp\) and is isotropic for \(\omega\), since \(d\alpha=2\omega\) on the sphere.
+This gives rank at most \(n-1\).
+In fact all \(n\)-rowed minors of the derivative of \(\nu|_S\) are flat there.
+Apply the same argument over the fraction field of Taylor series.
+The orthogonal complement of \(\nu,J\nu\) is a symplectic space of dimension \(2n-2\) over that field.
+
+Start with boundary charts and split their zeros of \(\mu\) into flat and nonflat zeros.
+Cover the latter by countably many smooth hypersurfaces as above, restrict to each, and repeat.
+Stop when the dimension is at most \(n-1\).
+On each flat part the Gauss image has dimension at most \(n-1\).
+This follows from Lemma~\ref{lem:rank} applied to the restricted Gauss map.
+On the terminal submanifolds the same bound follows by local Lipschitz continuity.
+
+We show why at a finite-type point the flat part on \(S\) is impossible if \(l=\dim S>n-1\).
+The Gauss map has a local power lower bound there.
+In graph coordinates choose a convex graph function \(H\).
+For each unit direction \(v\) some derivative \(\partial_v^j H\), \(j\ge2\), is nonzero at the point.
+Compactness of the direction sphere gives a neighborhood, \(k<\infty\) and \(c>0\) so that for each \(v\) some \(2\le j\le k\) works there with constant sign and magnitude at least \(c\).
+For a segment of length \(L<1\) in direction \(v\), integrate this derivative against a fixed nonnegative bump of positive integral rescaled to the segment.
+Integrating by parts \(j-2\) times and using \(\partial_v^2H\ge0\) gives
+\[
+                   \int_0^L\partial_v^2H(a+sv)\,ds
+                          \ \ge\ c' L^{j-1}\ge c' L^{k-1}.
+\]
+The integral on the left is the component of the gradient difference along \(v\). The gradient determines the normal by a locally bi-Lipschitz change. Hence normals at any two nearby points are separated by at least a constant times their distance to power \(k-1\).
+
+Take a coordinate cube of side \(R\) in \(S\) centered at the point, in a locally bi-Lipschitz chart.
+Its opposite faces have Gauss images separated by at least \(b=c''R^{k-1}\) in every pair.
+Thus the Gauss image of the whole cube has \(l\)-dimensional Hausdorff measure at least a constant times \(b^l\).
+Indeed the \(l\) distances to the images of the lower faces, truncated at \(b\), are Lipschitz and together map the image onto \([0,b]^l\).
+To see surjectivity, compose with the Gauss parametrization and rescale both cubes to unit size.
+The resulting map \(F\) preserves each face.
+For any interior target \(w\), a Brouwer fixed point of \(x\mapsto\Pi_{[0,1]^l}(x+w-F(x))\) is interior and solves \(F(x)=w\).
+Compactness gives the boundary targets too.
+
+But all \(l\)-rowed minors of the derivative on \(S\) are flat at the center, so the area formula \cite[Section~3.2]{Fed} gives an upper bound \(O_A(R^A)\) for every \(A>0\), a contradiction.
+This proves the asserted cover of the finite-type contacts.
+Taking the offset parameter and pulling back through the regular prefix proves the itinerary estimate.
+
+For sharpness use paired Lagrangian coordinates \(x,y\in\mathbb R^n\) and
+\[
+                     |x|^2+\sum_{j=1}^n y_j^4\le1 .
+\]
+The body is strictly convex, smooth and analytic.
+The characteristic curvature vanishes precisely at \(y=0,\ |x|=1\).
+There \(J\nu=(0,x)\) is in the Hessian kernel.
+Elsewhere \(J\nu\) has a nonzero \(x\)-component.
+The normals at these contacts form an \((n-1)\)-sphere, and the singular inputs \((x,-t x)\) form an \(n\)-dimensional embedded manifold for \(t>0\).
+\end{proof}
+
+\subsection{Reconstructing a local analytic graph}
+We now prove Theorem~\ref{thm:continue} in standard coordinates.
+Suppose such a return is flat.
+At regular contacts the Taylor series of the entire local step is determined by the contact graph and the marking, by implicit inversion.
+Replace the \(q-1\) specified germs by the given analytic tables.
+Cyclically start just after the remaining step, which is allowed since the cyclic return germs are conjugate by regular maps.
+Write \(G=T_{q-1}\cdots T_1\) for the known steps in forward order.
+At the initial point \(X_*=P_*+s_*J\nu_*\) we have formally
+\begin{equation}\label{eq:ray}
+G(P+sJ\nu)=P-sJ\nu,\qquad s_*>0.
+\end{equation}
+Here \(P,\nu\) are the remaining smooth contact and its normal. The goal is to exploit the whole outgoing ray without assuming any analytic extension of this contact.
+
+The analytic map \(M(X)=(X+G(X))/2\) has the same Taylor series as the contact projection of the inverse of the remaining step, by \eqref{eq:ray} and the regular outgoing chart.
+Write that smooth graph in orthogonal coordinates as \((u,h(u))\).
+The first \(m\) components of \(M\) have rank \(m\).
+Restrict to an affine \(m\)-plane transverse to their kernel at \(X_*\) and invert them there.
+The last component in the resulting coordinates is an analytic \(\widehat h\) with exactly the Taylor series of \(h\).
+Indeed the formal last component of \(M\) is \(h\) of the first components, an identity preserved under that restriction and inversion.
+
+Use this graph for \(P(u)\) and its normal with the original sign for \(\nu(u)\).
+Then \eqref{eq:ray} holds on an open neighborhood in \((u,s)\) by analyticity.
+Write \(E=J\nu\).
+The reconstructed graph has nonnegative second form on some open patch arbitrarily near the center, with strictly positive characteristic curvature there.
+Indeed every principal minor of its second form has the Taylor series of a nonnegative smooth germ.
+If that series is zero, the minor vanishes locally.
+Otherwise its first nonzero homogeneous part is nonnegative and is positive on an open dense set of directions.
+Choose one direction working for all the finitely many nonzero minors, then a small open patch near a point sufficiently close in that direction.
+Strict characteristic positivity persists from the center.
+In particular
+\[
+                \Psi(u,s)=P(u)+sE(u)
+\]
+is regular on this patch for every \(s>0\), by the same differential calculation as in Section~\ref{sec:map}.
+
+\subsection{An open set of rays with finite stopping time}
+For each \(u\) in the patch continue the known steps on \(P(u)+sE(u)\) by increasing \(s\) from \(s_*\), stopping at the first boundary input or loss of regularity in any known step.
+Equation \eqref{eq:ray} holds throughout this interval by analytic continuation.
+The steps extend continuously to the first stop by Section~\ref{sec:map}.
+
+Indeed, at a finite endpoint the input and output limits exist successively by continuity, and if all limiting inputs were regular and exterior the interval would extend.
+Let \(k=q-1\), write \(Y_0=P+sE\), let \(C_j\) be the \(j\)-th known contact, and put \(Y_j=2C_j-Y_{j-1}\).
+Along any ray with no finite stop, compactness gives \(Y_j=(-1)^j sE+O(1)\).
+If \(k\) is even this is incompatible with \(Y_k=P-sE\).
+For odd \(k\), the same equality requires
+\begin{equation}\label{eq:infinity}
+P+\sum_{j=1}^k(-1)^j C_j=0.
+\end{equation}
+Write \(D_j\) for the continuous map taking a unit normal to its unique support point on known body \(j\).
+The incoming normal is \(J(Y_{j-1}-C_j)/|Y_{j-1}-C_j|\), so \(C_j\to D_j((-1)^j\nu)\).
+Here strict convexity and compactness give continuity of \(D_j\).
+No derivative of \(D_j\) is required.
+
+If two rays go to infinity, subtract their limiting equations and pair with \(\nu-\nu'\). Every support-point term is nonnegative, since
+\[
+                (D_j(a)-D_j(b))\cdot(a-b)\ge0
+\]
+by adding the two support inequalities.
+Shrink the patch to a graph over a convex ball.
+Its nonnegative second form makes it locally supporting throughout that ball, hence \((P-P')\cdot(\nu-\nu')\ge0\) as well.
+For two nearby points separated in the characteristic direction this last pairing is strictly positive by the second form.
+Take two such points and small open patches about them so the strict inequality holds for every cross pair.
+At least one patch has every ray stopping at finite \(s\).
+Fix that patch.
+
+\subsection{Selection of a first stop}
+Proposition~\ref{prop:finite} applies to every known body. All are of finite type. Its crucial implication here is \(n<2n-1=m\).
+
+More precisely, at a first stop record the entire set of steps whose limiting inputs are on their respective boundaries.
+Delete them, since they act as identities there.
+Suppose some remaining input is singular, and take the first such one.
+In a neighborhood of the stopped \((u,s)\), the shortened prefix up to that input, composed with \(\Psi\), is a regular local diffeomorphism.
+The singular inputs have dimension at most \(n\) by Proposition~\ref{prop:finite}. Pulling back and projecting to \(u\) gives a set of measure zero.
+A boundary input with zero characteristic curvature can be excluded in the same way using the contact bound \(n-1\), after the singular exterior inputs are excluded.
+Take countably many neighborhoods for the finitely many deletion patterns.
+For almost every \(u\) the first stop thus involves at least one boundary input, all such inputs have positive characteristic curvature, and every other step is regular in the exterior.
+
+Each deleted step defines a regular analytic hypersurface in \((u,s)\), obtained by pulling its boundary back by the shortened prefix and \(\Psi\).
+We may choose a stopped ray where all these hypersurfaces meet the \(s\)-line transversely and have the same germ.
+Indeed the projections of tangencies to \(u\) are null by Sard on each hypersurface.
+Off those critical values the hypersurfaces are locally graphs \(s=s_j(u)\).
+The coincidence set of any two graphs on a connected common chart has measure zero unless the analytic functions coincide identically, by Lemma~\ref{lem:rank} and analytic continuation.
+Remove all the former projections using countably many graph patches.
+Every \(u\) in the chosen open patch has a finite first stop, so a ray avoiding all exclusions exists.
+This use of projection does not assume continuity of the first stopping time.
+
+\subsection{The sign at simultaneous tangencies}
+Let \(H_j\) denote the successive grazing boundaries alone, numbered \(1,\ldots,b\).
+Write \(\rho_j\) for exterior signed distances, \(E_j=J\nu_j\) at their limiting points, and \(G_j\) for the regular block immediately after grazing \(j\), possibly empty.
+The common germ implies \(G_j(H_j)=H_{j+1}\) as germs for \(j<b\), by local invertibility of the shortened prefixes.
+Hence
+\begin{equation}\label{eq:push}
+\rho_{j+1}\circ G_j=\beta_j\rho_j,\qquad
+        DG_j E_j=\beta_j^{-1}E_{j+1}\quad\text{at the contact}.
+\end{equation}
+The smooth factor is nonzero by regularity.
+The second equality follows by pulling back \(\iota_{E_{j+1}}\omega=-d\rho_{j+1}\) at the boundary and using symplecticity.
+Moreover \(\beta_j>0\) at the contact.
+The actual points just after grazing step \(j\) and their images by \(G_j\) before the stop are in the two respective open exteriors.
+
+For a point at exterior distance \(\rho\) from a known boundary with foot point \(p\) near such a grazing, the step satisfies
+\begin{equation}\label{eq:grazing}
+T(X)-X=2\sqrt{2\rho/\mathrm{II}_p(J\nu_p,J\nu_p)}\,J\nu_p+O(\rho),
+ \qquad \rho(TX)=\rho(X)(1+O(\sqrt{\rho})).
+\end{equation}
+This is Taylor expansion of signed distance at the true contact in the two tangent directions \(\pm tJ\nu\), each with quadratic term \(t^2\mathrm{II}(J\nu,J\nu)/2\). Replacing the contact by the foot costs \(O(t)\) in the coefficient.
+
+Fix the selected ray and write \(\delta=\sqrt{s_{\rm stop}-s}\).
+At the first grazing input the vector difference from the limit is \(O(\delta^2)\) and the signed distance is \(A_1\delta^2+O(\delta^3)\) with \(A_1>0\) by transversality from the exterior.
+At the \(j\)-th grazing input write the vector difference as \(\delta B_j E_j+O(\delta^2)\), with signed distance \(A_j\delta^2+O(\delta^3)\).
+Starting with \(B_1=0\), \eqref{eq:push}--\eqref{eq:grazing} give
+\[
+ A_{j+1}=\beta_j A_j,\qquad
+ B_{j+1}=\beta_j^{-1}\big(B_j+2\sqrt{2A_j/\mathrm{II}_j(E_j,E_j)}\big).
+\]
+The last grazing output therefore has a nonzero first-order term in \(\delta\), preserved by the invertible differential of the final regular block.
+The right side of \eqref{eq:ray} varies by only \(O(\delta^2)\).
+This contradiction proves Theorem~\ref{thm:continue}.\unskip\nobreak\hfill\qedsymbol
+
+\begin{cor}\label{cor:individual}
+Let \(D\subset S^m\) be the set of directions where the gauge is differentially algebraic in at least one of the specified charts and the boundary has no analytic continuation in the preceding sense. For each constant form,
+\[
+     \dim_H\PP_{\ge4}(f,\omega)\le\max\{d-1,1+\dim_H D\}.
+\]
+If \(D\) has surface outer measure zero, then \(\PP_{\ge4}(f,\omega)\) is null.
+\end{cor}
+\begin{proof}
+Theorem~\ref{thm:compare} applies to every contact of a flat regular return, and Theorem~\ref{thm:continue} gives at least two occurrences without analytic continuations.
+At one such occurrence take the product of \(D\) with the offset interval, apply the incoming marking and invert the regular prefix.
+On bounded boxes, a product with an interval increases Hausdorff dimension by at most one, as is seen by covering the interval at the scale of each ball covering the base.
+All maps used are locally Lipschitz.
+Take countably many boxes, indices and periods and use Corollary~\ref{cor:rank} for the other points and the null-set assertion.
+\end{proof}
+
+\section{Maximal span and sharp dimension on one table}\label{sec:sharp}
+
+\subsection{What ellipsoids realize}
+The integrability of the ellipsoid provides a useful comparison \cite{ACT}. We recall the step explicitly to identify which affine spans it realizes.
+Consider a diagonal ellipsoid in complex coordinates
+\[
+             \sum_{j=1}^n \beta_j|p_j|^2\le h,\qquad \beta_j,h>0.
+\]
+The positive parameter \(\tau\) for an exterior point \(X\) is uniquely determined by
+\[
+              \sum_j\frac{\beta_j|X_j|^2}{1+\tau^2\beta_j^2}=h
+\]
+by strict decrease. The incoming and outgoing equations are \(X_j=(1-i\tau\beta_j)p_j\) and \(Y_j=(1+i\tau\beta_j)p_j\). The moduli and \(\tau\) are preserved. On any fixed nonempty active coordinate set \(A=\{j:X_j\ne0\}\), the exact least-\(q\) condition is
+\[
+  \tau\beta_j=\tan(\pi k_j/q),\quad 1\le k_j<q/2\ (j\in A),\qquad
+  \gcd(q,(k_j)_{j\in A})=1 .
+\]
+Indeed the multipliers are the rotations through \(2\arctan(\tau\beta_j)\), and the order is the least common multiple of their orders.
+The finitely many allowed values of \(\tau\) give ellipsoid levels restricted to the active stratum, of real dimension \(2|A|-1\) whenever nonempty.
+This also makes explicit the difference between an entire periodic level and positive phase volume.
+
+For any \(q\ge4\) choose \(k_j\) cycling through \(1,\ldots,\min(n,\lfloor(q-1)/2\rfloor)\), put \(\beta_j=\tan(\pi k_j/q)\), take \(X_0=(1,\ldots,1)\), and set \(h=\sum_j\beta_j/(1+\beta_j^2)\).
+Then \(\tau=1\), and \(X_{\ell j}=\exp(2\pi i\ell k_j/q)\).
+The real affine span has dimension twice the number of distinct \(k_j\).
+The corresponding positive and negative Fourier characters are distinct and orthogonal to each other and to the constant character.
+The centroid is zero.
+In particular the examples used for periods five and six need four real dimensions.
+All are primitive.
+
+For even \(q\) the missing frequency \(q/2\) precludes span \(q-1\) when \(d\ge q-1\).
+For instance the four-periodic examples above lie in a plane.
+We now prescribe a small number of independent transverse displacements instead.
+Keeping three vertices in the original plane makes the span calculation exact.
+
+\subsection{A sequence of lifted polygons}
+Identify \(\mathbb R^{2n}\) with \(\mathbb C^n\), and use complex coordinate unit vectors \(a_1,a_2\). For each \(q\) choose the complex line through
+\begin{equation}\label{eq:line}
+v_q=(a_1+q^{-1}a_2)/\sqrt{1+q^{-2}} .
+\end{equation}
+Write \(L_q\) for this line and put \(r=\min(d-2,q-3)\).
+In the real orthogonal complement of \(L_q\) choose \(r\) orthonormal vectors \(U_0,\ldots,U_{r-1}\) and put \(U_j=0\) for \(r\le j<q\).
+For a specific choice, use the first \(r\) vectors of the real orthonormal basis obtained from
+\[
+     \frac{-q^{-1}a_1+a_2}{\sqrt{1+q^{-2}}},\quad a_3,\ldots,a_n
+\]
+by following each vector with its \(J\)-multiple. Set \(R_q=1/(100q^2)\), \(\epsilon_q=R_q^{q+4}\) and, cyclically,
+\begin{equation}\label{eq:polygon}
+\begin{gathered} X_j=\sec(\pi/q)\exp(2\pi i j/q)v_q+\epsilon_q U_j,\\
+ P_j=(X_j+X_{j+1})/2,\quad N_j=-J(X_{j+1}-X_j)/2,\quad
+ u_j=P_j/|P_j|.\end{gathered}
+\end{equation}
+The projections to \(L_q\) give distinct vertices.
+The last \(q-r\ge3\) vertices span the real plane \(L_q\) affinely.
+Subtracting the plane components of the other vertices now gives \(r\) independent transverse directions.
+Thus \eqref{eq:polygon} has the required span for every positive \(\epsilon_q\).
+
+At \(\epsilon_q=0\), the \(P_j\) lie on the unit sphere and \(N_j=\tan(\pi/q)P_j\).
+Directions of the unperturbed contacts are spaced by at least \(2\sin(\pi/q)\) within one polygon.
+Between polygons of periods \(q<k\) the distance between any two unit directions on the corresponding lines is at least
+\[
+                 \frac{q^{-1}-k^{-1}}{\sqrt{1+q^{-2}}\sqrt{1+k^{-2}}}
+                     \ge \frac1{2q(q+1)} .
+\]
+Indeed the first fraction is the norm of the projection of a unit vector on the first line onto the orthogonal complement of the second.
+Thus the spherical caps in chordal distance of radii \(2R_q\) centered at the unperturbed contacts are pairwise disjoint.
+They avoid the rotation-invariant open set \(U=\{u:|u_2|>3/4\}\), where \(u_2\) denotes the second complex coordinate.
+Write \(P_j=p+\epsilon_q A,\ N_j=t p+\epsilon_q B\), where \(p\) is the unperturbed unit contact, \(t=\tan(\pi/q)>1/q\), and \(A,B\perp L_q\) have norms at most one.
+Then \(|u_j-p|\le2\epsilon_q<R_q\) and \(N_j\cdot P_j\ge t-\epsilon_q^2>t/2\).
+The caps of radii \(R_q\) centered at the new directions remain disjoint and avoid \(U\).
+
+\subsection{Interpolating the contacts}
+For the degree-one homogeneous extension of the gauge, the desired value at \(P_j\) is 1 and the desired gradient is \(N_j/(N_j\cdot P_j)\). On the sphere this asks for value \(1/|P_j|\) and tangent gradient
+\[
+                 V_j=N_j/(N_j\cdot P_j)-u_j/|P_j|.
+\]
+Let \(g=g_1\) be \eqref{eq:direction}, let \(\chi(t)=\exp(-t/(1-t))\) for \(0\le t<1\) and zero for \(t\ge1\), and put
+\begin{equation}\label{eq:caps}
+\begin{split}
+ b_{qj}(u)&=\chi(|u-u_j|^2/R_q^2),\\
+ h_{qj}(u)&= b_{qj}(u)\big[\,|P_j|^{-1}-1+V_j\cdot(u-u_j)
+                         +\epsilon_q |u-u_j|^2g(u)\,\big],\\
+ f(u)&=1+\sum_{q\ge4}\sum_{j=0}^{q-1}h_{qj}(u).
+ \end{split}
+\end{equation}
+We verify curvature and smooth convergence for this choice of lift. The orthogonal decomposition above gives
+\[
+   \big||P_j|^{-1}-1\big|\le \epsilon_q^2,\qquad
+   |V_j|\le 5q\epsilon_q ,
+\]
+by comparing both terms defining \(V_j\) with \(p\).
+The value, gradient and spherical Hessian of the bracket in \eqref{eq:caps} are each bounded by \(20q\epsilon_q\), using the bounds after \eqref{eq:direction} and \(|u-u_j|^2=2-2u\cdot u_j\).
+Writing \(s=(1-t)^{-1}\) gives \(\chi'= -s^2 e^{1-s}\), \(\chi''=(s^4-2s^3)e^{1-s}\) for \(t<1\).
+Thus \(|\chi'|\le4,\ |\chi''|\le100\).
+The cutoff argument has gradient at most \(2/R_q\) inside the cap and Hessian norm at most \(2/R_q^2\).
+Consequently \(|\nabla b_{qj}|\le8/R_q\) and \(\|\nabla^2 b_{qj}\|\le408/R_q^2\).
+Each of \(h_{qj}\) and its first two derivatives is bounded by
+\[
+                    10^4 q\epsilon_q/R_q^2
+                   =10^4 qR_q^{q+2}<1/4 .
+\]
+For every fixed \(k\), the \(C^k\) norm of a summand is at most \(C_{k,d}q\epsilon_q R_q^{-2k}\) by the chain rule.
+Even after multiplying by the number \(q\) of summands this is summable in \(q\).
+Thus the series converges in every \(C^k\).
+By disjointness its sum is positive with \(\nabla_S^2 f+f\,\mathrm{Id}>0\).
+As in Section~\ref{sec:exception} this gives a compact positively curved table.
+At each center the cutoff has value one and zero differential, and the \(g\) term vanishes through order one.
+The prescribed data hold exactly.
+Hence \(N_j\) is a positive normal multiple and \(J N_j=(X_{j+1}-X_j)/2\).
+Uniqueness of the incoming marking proves that \eqref{eq:polygon} is an orbit, of least period \(q\) by distinctness.
+
+\subsection{Excluding other flat returns}
+At every point outside the open caps the full Taylor series of \(f\) is that of 1. This includes all accumulation points by convergence in every derivative.
+Inside any cap the analytic germ is \(B+A g\), where \(A\) is a nonzero germ even at the center.
+In particular division by \(A\) in the fraction field is legitimate even though \(A(u_j)=0\).
+In any of our sphere charts the derivatives of \(A,B\) of all orders belong to a field of finite transcendence degree over the reals.
+Indeed the coordinates of \(u\) are algebraic over the chart coordinates, and the sole extra function needed is the exponential of an algebraic function, whose derivatives are algebraic multiples of itself.
+If \(f\) satisfied a polynomial differential relation there, its jets through order \(k\) would have transcendence degree \(O(k^{m-1})\) by Lemma~\ref{lem:leader}. The same bound would follow for \(g=(f-B)/A\) by differentiation in the field of germs.
+This contradicts \eqref{eq:direction} and its proof.
+
+Consequently a flat return cannot have a contact in a cap by Theorem~\ref{thm:compare}. At every remaining contact the sphere in physical coordinates supplies the complete analytic continuation in Theorem~\ref{thm:continue}. This rules out all flat returns for every form.
+The dimension bound follows from Corollary~\ref{cor:rank}. For the standard form the region \(U\) was left untouched.
+Every \(X=\sec(\pi/q)u\), \(u\in U\), follows the ball rule at each step since all its ball contacts are phase rotations of \(u\) still in \(U\), by \eqref{eq:ball}. These open pieces of spheres give the reverse dimension inequality for every \(q\), proving Theorem~\ref{thm:sharp}.\unskip\nobreak\hfill\qedsymbol
+
+\section{Why the detection order depends on the period}\label{sec:high}
+
+The proof for four steps has a precise limitation. On a cyclic list of \(q\) vertices, the quadratic form
+\[
+         \sum_{i\bmod q}\omega(Y_{i-1},Y_i)
+\]
+has positive index \(d\lfloor(q-1)/2\rfloor\).
+Indeed, the kernel of its polarization is given by \(Y_{i+1}=Y_{i-1}\), and reversing cyclic order reverses the sign.
+For \(q\ge5\) this index permits a nonnegative space of dimension \(d+1\).
+The following examples show that higher derivatives can vanish as well.
+
+\begin{prop}\label{prop:high}
+For every \(q\ge5\) and every \(d=2n\ge4\) there are a smooth positively curved table and a primitive \(q\)-orbit for the standard form where the displacement vanishes through degree \(q-2\).
+\end{prop}
+
+\subsection{A resonant linear return}
+Put \(\theta=2\pi/q,\ t=\tan(\theta/2),\ \kappa=(1+\cos\theta)/(2\cos\theta)>0\). Let \(S\) rotate every coordinate plane through \(\theta\). Use the first contact \((1,0,0)\) in coordinates \((x,y,z)\in\mathbb R^2\times\mathbb R^{d-2}\) and the graph
+\[
+              x=1-f(y,z),\qquad f_2=(\kappa y^2+|z|^2)/2 .
+\]
+Here \(f\) denotes the local graph function only.
+Start with \(f=f_2\), and place its copies by the powers of \(S\).
+With \(X=(1,-t,0)\) the first output is \(SX=(1,t,0)\).
+The orbit has \(q\) distinct vertices.
+All contact normals strictly separate the other centers, because \(\cos(j\theta)<1\) for \(0<j<q\).
+
+Let \(F=S^{-1}T\) on the first patch, so \(F(X)=X\).
+In fact, \(T(S^jY)=S^{j+1}F(Y)\) for \(Y\) near \(X\), with each step taken on its corresponding patch.
+Thus \(T^q=F^q\) near \(X\).
+In the first plane the inputs of a marking variation in \(y\) and normal multiplier have coordinates \((t\kappa u,u-s)\), the outputs \((-t\kappa u,u+s)\).
+Its step matrix is
+\[
+             M=\begin{pmatrix}-1&0\\ 2/(t\kappa)&-1\end{pmatrix},
+             \qquad 2/(t\kappa)=4\cot\theta.
+\]
+The transverse step is \((I+tJ)(I-tJ)^{-1}\), rotation by \(\theta\).
+The restriction to the first plane of \(L=DF(X)\) has matrix \(R_{-\theta}M\) of determinant 1 and trace \(2\cos\theta\).
+In suitable real linear coordinates \(w\) it is rotation by \(\pm\theta\), and \(L\) is the identity on \(z\).
+Hence \(L^q=I\), and the linear part of the displacement vanishes.
+
+\subsection{Matching the higher jets}
+Keep all changes invariant under the transverse unitary group.
+Suppose the return agrees with the identity through degree \(k-2\), for \(3\le k<q\).
+The degree-\((k-1)\) displacement \(W\) gives a closed one-form \(\omega(W,\cdot)=dG\) by symplecticity, with \(G(v)=\omega(W(v),v)/k\).
+Commutation of \(F^q\) with \(F\) gives \(W(Lv)=LW(v)\).
+The transverse symmetry is preserved as well.
+Since \(L\) and the transverse unitary group preserve the symplectic form, \(G\) is a linear combination of
+\[
+                      |w|^{2a}|z|^{2b},\qquad 2a+2b=k .
+\]
+Indeed the unitary group is transitive on the transverse spheres, and each nonzero planar angular weight has absolute value at most \(k<q\), so cannot be invariant under the cyclic rotation. For odd \(k\) this forces \(G=0\).
+
+Vary the graph by adding \(\epsilon h\), with \(h\) homogeneous of degree \(k\). Write \(\mathbf n=\lambda(1,\nabla f)\). At fixed input \(\delta P=J\delta\mathbf n,\ \delta X_+=2\delta P\), where \(\delta\) denotes the parameter derivative. For input differential \(d\),
+\[
+ \omega(\delta X_+,dX_+)=-2(\delta\mathbf n\cdot dP-d\mathbf n\cdot\delta P)
+                         =-2d(\lambda h).
+\]
+In graph coordinates the Hessian terms cancel by symmetry and the remaining terms inside the parentheses are \(\lambda\,dh+h\,d\lambda\). In the return, the corresponding one-forms add after pullback by the prefixes because each suffix is symplectic.
+
+No terms below degree \(k-1\) of the step change, since its implicit equations use the graph and its first derivatives.
+The linearized contact coordinates are \((\ell(w),(I-tJ)^{-1}z)\) for a nonzero linear form \(\ell\).
+In degree \(k\), variation of the return Hamiltonian is therefore
+\[
+              -2t\sum_{j=0}^{q-1} h(\ell(L^jw),(I-tJ)^{-1}z).
+\]
+Indeed the variation of \(F^q\) starts in degree \(k-1\) and \(D(F^q)\) has constant term \(I\).
+In the pulled-back one-forms only the linear contact coordinates and constant multiplier can therefore contribute to the homogeneous potential of degree \(k\).
+Here \(L^j\) acts on the first plane in the argument of \(\ell\).
+The expression is independent of \(\epsilon\) because the center and linear data stay fixed.
+It gives the exact degree-\(k\) change upon integration from zero to one.
+Taking \(h=y^{2a}|z|^{2b}\) gives a nonzero multiple of the corresponding invariant.
+Before multiplication by \(-2t\), the average is invariant and positive somewhere, and the transverse squared norm is \(|z|^2/(1+t^2)\).
+Cancel \(G\) at each degree successively.
+This proves agreement through degree \(q-2\).
+
+At \(k=q\) the planar degree-\(q\) space includes both the real and imaginary parts of a weight-\(q\) monomial.
+On \(z=0\), just one scalar coefficient of the degree-\(q\) graph perturbation is available.
+Thus this correction map is no longer surjective.
+This does not prove that a specific remaining coefficient cannot vanish after different earlier choices.
+
+\subsection{Realizing the patches on a compact body}
+Take a small closed parameter neighborhood of each prescribed contact patch \(P_i(u)\) with outward unit normal \(\nu_i(u)\). Form the maximum over the patches and their parameters of
+\[
+     \nu_i(u)\cdot(x-P_i(u))+\tfrac c2|x-P_i(u)|^2.
+\]
+Choose \(c>0\) below the principal curvatures at the centers and small enough for strict negativity of all cross terms there.
+At \(x=P_i(u)\) the matching expression has zero parameter derivative and Hessian \(-\mathrm{II}+c\,dP_i^T dP_i\) in parameter coordinates.
+Shrinking the neighborhoods makes the Hessian strictly negative throughout each relevant parameter ball for \(x\) close to its center.
+Strict separation removes the other patches there.
+In yet smaller neighborhoods the maximizer is interior, unique and smooth by implicit inversion.
+The maximum is zero on the desired graph and has its given normal.
+
+The maximum is coercive and remains convex after subtracting \(c|x|^2/2\).
+On disjoint smooth neighborhoods keep it by smooth cutoffs equal to one near the centers and supported inside those neighborhoods.
+Elsewhere use its convolution with a smooth nonnegative compactly supported approximate identity.
+In the transition regions the convolution converges in \(C^2\), so the glued function has Hessian at least \(cI/2\) for small smoothing radius.
+It takes negative values on the inner side of a retained graph, hence its zero level is regular and bounds the desired compact body.
+The constructed boundary agrees with every prescribed germ.
+This proves Proposition~\ref{prop:high}.\unskip\nobreak\hfill\qedsymbol
+
+\subsection{The remaining question}
+For \(q\ge5\), does \(\PP_q(f,\omega)\) have zero volume for every smooth strictly convex table and every constant symplectic form? A positive-volume example would require a positive-volume set of flat regular returns, by Corollary~\ref{cor:rank}. Its first contacts would occupy positive surface measure.
+Every contact would satisfy the polynomial test, and at least two occurrences on each orbit would have to fail the analytic continuation test.
+
+The examples of Proposition~\ref{prop:high} prescribe a finite jet on a table depending on \(q\).
+They give neither a flat return nor a positive-volume family.
+Conversely the comparison theorem constrains the variation of the possible jets and does not rule out an individual solution.
+Passing to a limit of the good parameters in Theorem~\ref{thm:line} need not preserve nullity, since the order or the size of the detecting derivative can degenerate.
+
+\section*{Scope of the computations}
+The accompanying script checks rational examples of marking differentials, translation variations, the symbol of Lemma~\ref{lem:symbol}, the four-step area identity and the quartic singularities.
+It tests finite instances of the counting and separation inequalities and a monomial interpolation matrix.
+For \(d=4,6,8\) and \(q=4,5,6\), computations over \(\Q[z]/(\Phi_{4q})\) check the ellipsoid orbits and Fourier sums, the lifted contacts in \eqref{eq:polygon}, the numerical curvature bound and both affine dimensions by elimination.
+For \(q=5,6\) they also check the linear resonance and angular sums of Section~\ref{sec:high}.
+The general symbol argument, elimination of the jet variables, dimension bounds, continuation, smooth convergence and higher-order corrections are proved in the text.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{ACT}
+P.~Albers, A.~Chavez Caliz and S.~Tabachnikov,
+Outer symplectic billiards,
+\emph{J. Symplectic Geom.} \textbf{24} (2026), no.~3, 553--603.
+\doi{10.4310/jsg.260927172800}.
+
+\bibitem{AT}
+P.~Albers and S.~Tabachnikov,
+Introducing symplectic billiards,
+\emph{Adv. Math.} \textbf{333} (2018), 822--867.
+\doi{10.1016/j.aim.2018.05.037}.
+
+\bibitem{BB}
+M.~Berezovik and M.~Bialy,
+Outer billiards of symplectically self-polar convex bodies,
+\emph{Math. Ann.} \textbf{394} (2026), no.~1, article~5.
+\doi{10.1007/s00208-026-03400-0}.
+
+\bibitem{BCR}
+J.~Bochnak, M.~Coste and M.-F.~Roy,
+\emph{Real Algebraic Geometry}, Ergeb. Math. Grenzgeb. (3), vol.~36, Springer, Berlin, 1998.
+\doi{10.1007/978-3-662-03718-8}.
+
+\bibitem{Fed}
+H.~Federer, \emph{Geometric Measure Theory}, Classics in Mathematics, Springer, Berlin, 1996. Reprint of the 1969 edition.
+\doi{10.1007/978-3-642-62010-2}.
+
+\bibitem{He}
+Z.~He, One triangle per contact and measure-zero three-periodic outer symplectic billiards,
+preprint (2026).
+\href{https://github.com/eli3360593302-hue/published-preprints/tree/main/papers/g3-1927}{Author's public manuscript archive}, \href{https://worldresearchstate.com/research/papers/WRS-P001182/v/1/}{WRS-P001182}.
+
+\bibitem{Shared}
+JuryBu, Affirmative resolution of Sharipova's Question 2.3 on 4-periodic multidimensional outer billiards, online note (2026).
+\href{https://github.com/JuryBu/swarm_math/tree/main/results/349_sharipova_2612_31983_outer_billiards_q23}{GitHub, result 349}.
+
+\bibitem{LZ}
+S.~Liu and Q.~Zhou, Ivrii's conjecture for three-periodic outer symplectic billiards, preprint (2026).
+\href{https://arxiv.org/abs/2612.41103}{arXiv:2612.41103}.
+
+\bibitem{PW}
+Q.~Peng and P.~Wu, Finite-order nondegeneracy and measure-zero periodic orbits for smooth planar outer billiards, preprint (2026).
+\doi{10.5281/zenodo.25226450}.
+
+\bibitem{SharPlane}
+A.~Sharipova, Ivrii's conjecture for some cases in outer and symplectic billiards,
+\emph{Discrete Contin. Dyn. Syst.} \textbf{45} (2025), no.~3, 896--907.
+\doi{10.3934/dcds.2024117}.
+
+\bibitem{Shar}
+A.~Sharipova, Ivrii's conjecture for 3-periodic multidimensional outer billiards,
+preprint (2026).
+\href{https://arxiv.org/abs/2612.31983}{arXiv:2612.31983}.
+
+\bibitem{Tab}
+S.~Tabachnikov, On the dual billiard problem,
+\emph{Adv. Math.} \textbf{115} (1995), no.~2, 221--249.
+\doi{10.1006/aima.1995.1055}.
+
+\bibitem{Tab3}
+S.~Tabachnikov, On three-periodic trajectories of multi-dimensional dual billiards,
+\emph{Algebr. Geom. Topol.} \textbf{3} (2003), no.~2, 993--1004.
+\doi{10.2140/agt.2003.3.993}.
+\end{thebibliography}
+\end{document}

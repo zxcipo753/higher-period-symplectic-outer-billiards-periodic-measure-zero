@@ -1,0 +1,35 @@
+{
+  "title": "Higher periods in outer symplectic billiards",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "For each d = 2n ≥ 4 we construct a fixed even real analytic function g on the unit sphere such that every smooth strictly convex table with reciprocal radial function f admits a set E of packing dimension zero for which, for every admissible t outside E and every constant symplectic form, the union of the outer symplectic billiard points of all least periods q ≥ 4 for f + tg has Hausdorff dimension at most d − 1. This union has zero phase volume, including singular itineraries. For fixed q ≥ 4, outside a closed set of locally zero upper box dimension, some finite jet detects every regular primitive return, locally uniformly in the gauge and simultaneously for all forms. We prove a polynomial identity comparing the boundary jets at two independently chosen contacts of flat returns. At period four the dimension bound holds for every table. For the standard form we construct one positively curved table in each dimension with a least-period set of Hausdorff dimension d − 1 and a primitive orbit of affine span min(d, q − 1) at every q ≥ 4. Nullity for every smooth strictly convex table remains open for q ≥ 5.",
+  "keywords": [
+    "outer symplectic billiards",
+    "dual billiards",
+    "periodic points",
+    "Hausdorff dimension",
+    "packing dimension",
+    "convex bodies"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/higher-period-symplectic-outer-billiards-periodic-measure-zero",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ]
+}
